@@ -159,7 +159,7 @@ export const portfolioData: PortfolioData = {
       "TypeScript",
       "Systems Engineering",
     ],
-    resumeUrl: "/resume.pdf", // [EDIT_HERE] Place your PDF at public/resume.pdf or set an external link
+    resumeUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/resume.pdf`, // [EDIT_HERE] Place your PDF at public/resume.pdf or set an external link
     email: "aarav.rahman@example.edu", // [EDIT_HERE] Your primary contact email
     socials: {
       github: "https://github.com/EDIT_HERE_username", // [EDIT_HERE]
