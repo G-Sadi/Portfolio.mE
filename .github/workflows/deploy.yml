@@ -33,8 +33,8 @@ jobs:
       - name: Build static export for GitHub Pages
         env:
           GITHUB_ACTIONS: "true"
-          NEXT_PUBLIC_BASE_PATH: "/Prortfolio.mE"
-          NEXT_PUBLIC_SITE_URL: "https://g-sadi.github.io/Prortfolio.mE"
+          NEXT_PUBLIC_BASE_PATH: "/Portfolio.mE"
+          NEXT_PUBLIC_SITE_URL: "https://g-sadi.github.io/Portfolio.mE"
         run: npm run build
 
       - name: Setup Pages
