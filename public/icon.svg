@@ -1,48 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="6" fill="#09090b" />
+  <rect width="32" height="32" rx="7" fill="#09090b" />
 
-  <!-- Subtle dark inner border -->
   <rect
     x="0.5"
     y="0.5"
     width="31"
     height="31"
-    rx="5.5"
+    rx="6.5"
     fill="none"
     stroke="#ffffff"
-    stroke-opacity="0.12"
+    stroke-opacity="0.14"
   />
 
-  <!-- Chromatic Aberration Left Layer (Cyan / Blue) -->
-  <g transform="translate(-1.25, 0)" fill="#00c8ff" opacity="0.9">
-    <rect x="10" y="6" width="12" height="4" />
-    <rect x="6" y="10" width="4" height="4" />
-    <rect x="22" y="10" width="4" height="3" />
-    <rect x="10" y="14" width="12" height="4" />
-    <rect x="6" y="19" width="4" height="3" />
-    <rect x="22" y="18" width="4" height="4" />
-    <rect x="10" y="22" width="12" height="4" />
-  </g>
+  <defs>
+    <g id="pixel-s">
+      <!-- Top bar -->
+      <rect x="10.2" y="5" width="11.6" height="3.2" />
+      <!-- Upper-left tall stem -->
+      <rect x="7" y="8" width="3.5" height="6.6" />
+      <!-- Upper-right subtle hook (leaves wide open gap above middle) -->
+      <rect x="21.5" y="8" width="3.5" height="2.4" />
+      <!-- Middle bar -->
+      <rect x="10.2" y="14.4" width="11.6" height="3.2" />
+      <!-- Lower-left subtle hook (leaves wide open gap below middle) -->
+      <rect x="7" y="21.6" width="3.5" height="2.4" />
+      <!-- Lower-right tall stem -->
+      <rect x="21.5" y="17.4" width="3.5" height="6.6" />
+      <!-- Bottom bar -->
+      <rect x="10.2" y="23.8" width="11.6" height="3.2" />
+    </g>
+  </defs>
 
-  <!-- Chromatic Aberration Right Layer (Amber / Red) -->
-  <g transform="translate(1.25, 0)" fill="#ffaa00" opacity="0.9">
-    <rect x="10" y="6" width="12" height="4" />
-    <rect x="6" y="10" width="4" height="4" />
-    <rect x="22" y="10" width="4" height="3" />
-    <rect x="10" y="14" width="12" height="4" />
-    <rect x="6" y="19" width="4" height="3" />
-    <rect x="22" y="18" width="4" height="4" />
-    <rect x="10" y="22" width="12" height="4" />
-  </g>
+  <!-- Subtle RGB Chromatic Aberration Fringes -->
+  <use href="#pixel-s" x="-0.75" fill="#00c8ff" opacity="0.88" />
+  <use href="#pixel-s" x="0.75" fill="#ff9d00" opacity="0.88" />
 
-  <!-- Core Crisp White Pixel 'S' -->
-  <g fill="#ffffff">
-    <rect x="10" y="6" width="12" height="4" />
-    <rect x="6" y="10" width="4" height="4" />
-    <rect x="22" y="10" width="4" height="3" />
-    <rect x="10" y="14" width="12" height="4" />
-    <rect x="6" y="19" width="4" height="3" />
-    <rect x="22" y="18" width="4" height="4" />
-    <rect x="10" y="22" width="12" height="4" />
-  </g>
+  <!-- Crisp White Core 'S' -->
+  <use href="#pixel-s" fill="#ffffff" />
 </svg>
