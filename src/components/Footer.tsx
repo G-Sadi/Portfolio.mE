@@ -2,7 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { StripedBand } from "./SectionDivider";
 
 export function Footer() {
   const { site, quote } = portfolioData;
@@ -13,81 +13,60 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border-subtle py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Engineering Quote Banner */}
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border-subtle bg-surface/70 px-6 py-5 sm:flex-row sm:items-center">
-          <blockquote className="text-sm font-medium tracking-tight text-foreground sm:text-base">
-            “{quote.text}”
-          </blockquote>
-          <cite className="font-mono text-xs text-muted not-italic">
-            — {quote.author}
-          </cite>
+    <footer>
+      <StripedBand />
+
+      {/* Kent Beck Quote Banner matching avesh.tech */}
+      <section className="flex flex-col items-center gap-6 px-8 py-12">
+        <blockquote className="max-w-prose text-center text-base text-neutral-600 italic dark:text-neutral-300">
+          “{quote.text}”
+        </blockquote>
+        <div className="flex items-center gap-3">
+          <div className="h-px w-8 bg-amber-500/70 dark:bg-amber-400/50" />
+          <span className="text-sm font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            {quote.author}
+          </span>
+          <div className="h-px w-8 bg-amber-500/70 dark:bg-amber-400/50" />
         </div>
+      </section>
 
-        {/* Bottom Meta Row */}
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-border-strong bg-surface font-mono text-xs font-semibold text-foreground">
-              {site.monogram}
-            </span>
-            <div className="text-xs text-muted">
-              <span className="font-medium text-foreground">{site.name}</span>
-              <span className="mx-2 text-border-strong">·</span>
-              <span>© {currentYear}</span>
-              <span className="mx-2 hidden text-border-strong sm:inline">·</span>
-              <span className="hidden sm:inline">
-                Crafted in {site.craftedIn}
-              </span>
-            </div>
-          </div>
+      <StripedBand />
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="hidden items-center gap-1.5 font-mono text-[11px] text-muted md:inline-flex">
-              <kbd className="rounded border border-border-strong bg-surface px-1.5 py-0.5 text-foreground">
+      {/* Attribution + Top Row */}
+      <section className="pt-8 pb-24">
+        <div className="flex flex-col items-center justify-center gap-3 px-4">
+          <p className="text-center text-sm text-foreground/70">
+            Design by <b className="text-foreground/95">{site.name}</b>
+            <br />© {currentYear}. Crafted in {site.craftedIn}.
+          </p>
+
+          <div className="flex items-center gap-3 pt-1">
+            <span className="hidden items-center gap-1.5 font-mono text-[11px] text-muted sm:inline-flex">
+              <kbd className="rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-foreground">
                 Ctrl K
               </kbd>
               <span>search</span>
-              <span className="mx-1 text-border-strong">·</span>
-              <kbd className="rounded border border-border-strong bg-surface px-1.5 py-0.5 text-foreground">
+              <span>·</span>
+              <kbd className="rounded border border-border-subtle bg-surface px-1.5 py-0.5 text-foreground">
                 T
               </kbd>
               <span>theme</span>
             </span>
 
-            <div className="flex items-center gap-2">
-              <a
-                href={site.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={site.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
-              >
-                <LinkedinIcon className="h-3.5 w-3.5" />
-              </a>
-            </div>
-
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface px-2.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
             >
               <span>Top</span>
-              <ArrowUp className="h-3 w-3" />
+              <ArrowUp className="size-3" />
             </button>
           </div>
         </div>
-      </div>
+      </section>
+
+      <StripedBand />
     </footer>
   );
 }

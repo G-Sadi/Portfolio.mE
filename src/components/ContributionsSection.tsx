@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Flame, GitCommitHorizontal } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { GithubIcon } from "./BrandIcons";
-import { SpotlightCard } from "./SpotlightCard";
+import { SectionHeader, StripedBand } from "./SectionDivider";
 
 interface ContributionDay {
   date: string;
@@ -28,16 +28,10 @@ const MONTH_LABELS = [
   "Nov",
 ];
 
-/**
- * Deterministic 52-week x 7-day fallback contribution matrix so SSR/static
- * prerendering matches client hydration with zero randomness or `new Date()`.
- */
 function buildDeterministicMatrix(totalTarget: number): ContributionDay[][] {
   const weeks = 52;
   const daysPerWeek = 7;
   const grid: ContributionDay[][] = [];
-
-  // Fixed UTC anchor date (Sunday 52 weeks prior to Dec 2026)
   const anchorMs = Date.UTC(2025, 11, 7);
   const msPerDay = 86_400_000;
 
@@ -48,11 +42,10 @@ function buildDeterministicMatrix(totalTarget: number): ContributionDay[][] {
     const col: number[] = [];
     for (let d = 0; d < daysPerWeek; d++) {
       const idx = w * daysPerWeek + d;
-      // Deterministic pseudo-random signal with realistic weekday bias
       const hash = ((idx * 37 + w * 13 + d * 7) % 19) + ((w * 3 + d) % 5);
       const isWeekend = d === 0 || d === 6;
       const active = isWeekend ? hash > 12 : hash > 7;
-      const count = active ? ((hash % 8) + 1) : 0;
+      const count = active ? (hash % 8) + 1 : 0;
       col.push(count);
       rawSum += count;
     }
@@ -114,7 +107,6 @@ export function ContributionsSection() {
   );
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
 
-  // Optionally hydrate live public GitHub contributions when username is customized
   useEffect(() => {
     const username = site.githubUsername.trim();
     if (!username || username.includes("EDIT_HERE")) return;
@@ -136,13 +128,11 @@ export function ContributionsSection() {
           } | null
         ) => {
           if (cancelled || !payload?.contributions?.length) return;
-
           const flat = payload.contributions.slice(-364);
           const weeks: ContributionDay[][] = [];
           for (let i = 0; i < flat.length; i += 7) {
             weeks.push(flat.slice(i, i + 7));
           }
-
           if (weeks.length > 0) {
             setGrid(weeks);
             if (typeof payload.total?.lastYear === "number") {
@@ -151,9 +141,7 @@ export function ContributionsSection() {
           }
         }
       )
-      .catch(() => {
-        // Keep deterministic fallback cleanly on network failure
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;
@@ -161,93 +149,71 @@ export function ContributionsSection() {
   }, [site.githubUsername]);
 
   return (
-    <section id="contributions" className="scroll-mt-24 py-16 sm:py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-      >
-        <div>
-          <p className="font-mono text-xs tracking-wider text-accent-cyan uppercase">
-            {contributions.eyebrow}
-          </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            {contributions.title}
-          </h2>
-          <p className="mt-2 max-w-xl text-sm text-muted">
-            {contributions.note}
-          </p>
-        </div>
-
-        <a
-          href={site.socials.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 self-start rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground sm:self-auto"
-        >
-          <GithubIcon className="h-3.5 w-3.5" />
-          <span>@{site.githubUsername}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
-      </motion.div>
+    <section id="contributions" className="scroll-mt-16">
+      <StripedBand />
+      <SectionHeader
+        id="contributions"
+        title="Contributions"
+        rightSlot={
+          <a
+            href={site.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
+          >
+            <GithubIcon className="size-3.5" />
+            <span>@{site.githubUsername}</span>
+            <ArrowUpRight className="size-3.5" />
+          </a>
+        }
+      />
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-8"
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="px-5 py-6"
       >
-        <SpotlightCard className="p-5 sm:p-6">
-          {/* Top Summary Bar */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
-                <GitCommitHorizontal className="h-4 w-4 text-emerald-400" />
-                <span>
-                  <strong className="font-semibold">
-                    {totalCount.toLocaleString()}
-                  </strong>{" "}
-                  contributions in the last year
-                </span>
+        <div className="rounded-xl border border-border-subtle bg-surface p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground">
+                <GitCommitHorizontal className="size-3.5 text-emerald-400" />
+                <strong>{totalCount.toLocaleString()}</strong> contributions in
+                the last year
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] text-muted">
-                <Flame className="h-3 w-3 text-amber-400" />
-                {contributions.streakDays}-day peak streak
+              <span className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-surface-elevated px-2 py-0.5 font-mono text-[10px] text-muted">
+                <Flame className="size-3 text-amber-400" />
+                {contributions.streakDays}d streak
               </span>
             </div>
 
-            <span className="min-h-[18px] font-mono text-[11px] text-muted">
+            <span className="font-mono text-[11px] text-muted">
               {hoveredDay
-                ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? "" : "s"} on ${hoveredDay.date}`
-                : "Hover any cell to inspect daily activity"}
+                ? `${hoveredDay.count} on ${hoveredDay.date}`
+                : "Hover a cell"}
             </span>
           </div>
 
-          {/* 52-week Contribution Grid */}
-          <div className="overflow-x-auto pb-2">
-            <div className="min-w-[660px]">
-              {/* Month Markers */}
-              <div className="mb-2 grid grid-cols-12 pl-6 font-mono text-[10px] text-muted">
+          <div className="overflow-x-auto pb-1">
+            <div className="min-w-[580px]">
+              <div className="mb-1.5 grid grid-cols-12 pl-5 font-mono text-[10px] text-muted">
                 {MONTH_LABELS.map((month) => (
                   <span key={month}>{month}</span>
                 ))}
               </div>
 
-              <div className="flex gap-1.5">
-                {/* Weekday Labels */}
-                <div className="flex flex-col justify-between py-0.5 pr-1 font-mono text-[10px] text-muted/70">
-                  <span>Mon</span>
-                  <span>Wed</span>
-                  <span>Fri</span>
+              <div className="flex gap-1">
+                <div className="flex flex-col justify-between py-0.5 pr-1 font-mono text-[9px] text-muted/70">
+                  <span>M</span>
+                  <span>W</span>
+                  <span>F</span>
                 </div>
 
-                {/* Week Columns */}
-                <div className="grid flex-1 grid-cols-[repeat(52,minmax(0,1fr))] gap-[3px]">
+                <div className="grid flex-1 grid-cols-[repeat(52,minmax(0,1fr))] gap-[2.5px]">
                   {grid.map((week, wIdx) => (
-                    <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                    <div key={wIdx} className="grid grid-rows-7 gap-[2.5px]">
                       {week.map((day) => (
                         <div
                           key={day.date}
@@ -267,8 +233,7 @@ export function ContributionsSection() {
             </div>
           </div>
 
-          {/* Intensity Legend */}
-          <div className="mt-4 flex items-center justify-end gap-2 font-mono text-[10px] text-muted">
+          <div className="mt-3 flex items-center justify-end gap-1.5 font-mono text-[10px] text-muted">
             <span>Less</span>
             {([0, 1, 2, 3, 4] as const).map((lvl) => (
               <span
@@ -281,7 +246,7 @@ export function ContributionsSection() {
             ))}
             <span>More</span>
           </div>
-        </SpotlightCard>
+        </div>
       </motion.div>
     </section>
   );
