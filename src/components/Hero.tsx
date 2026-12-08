@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Download, Terminal } from "lucide-react";
+import { ArrowRight, Bot, Check, Download, Terminal } from "lucide-react";
+import {
+  buildAgentProfileMarkdown,
+  portfolioData,
+  type HeroTerminalTab,
+} from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { portfolioData, type HeroTerminalTab } from "@/data/portfolio";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -12,7 +16,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.08,
-      delayChildren: 0.05,
+      delayChildren: 0.04,
     },
   },
 };
@@ -46,15 +50,43 @@ function getAccentClass(accent?: HeroTerminalTab["lines"][number]["accent"]) {
 
 export function Hero() {
   const { hero, site } = portfolioData;
-  const [activeTabId, setActiveTabId] = useState(hero.terminalTabs[0]?.id ?? "whoami");
+  const [activeTabId, setActiveTabId] = useState(
+    hero.terminalTabs[0]?.id ?? "whoami"
+  );
+  const [copiedAgent, setCopiedAgent] = useState(false);
 
   const activeTab =
-    hero.terminalTabs.find((tab) => tab.id === activeTabId) ?? hero.terminalTabs[0];
+    hero.terminalTabs.find((tab) => tab.id === activeTabId) ??
+    hero.terminalTabs[0];
+
+  useEffect(() => {
+    if (!copiedAgent) return;
+    const timer = window.setTimeout(() => setCopiedAgent(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copiedAgent]);
+
+  const handleCopyForAgents = async () => {
+    const markdown = buildAgentProfileMarkdown();
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setCopiedAgent(true);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = markdown;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopiedAgent(true);
+    }
+  };
 
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-24"
     >
       {/* Subtle radial spotlight */}
       <div
@@ -62,7 +94,7 @@ export function Hero() {
         className="hero-spotlight pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Positioning & CTAs */}
         <motion.div
           variants={containerVariants}
@@ -70,8 +102,11 @@ export function Hero() {
           animate="visible"
           className="lg:col-span-7"
         >
-          {/* Availability Pill */}
-          <motion.div variants={itemVariants} className="mb-6 inline-flex">
+          {/* Live Status & Availability Pills */}
+          <motion.div
+            variants={itemVariants}
+            className="mb-6 flex flex-wrap items-center gap-2.5"
+          >
             <div className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/80 px-3.5 py-1.5 backdrop-blur-md">
               <span className="relative flex h-2 w-2">
                 {hero.isAvailable && (
@@ -83,6 +118,11 @@ export function Hero() {
                 {hero.availabilityText}
               </span>
             </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface/60 px-3 py-1.5 font-mono text-[11px] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {hero.onlineBadgeText}
+            </span>
           </motion.div>
 
           {/* Eyebrow */}
@@ -96,7 +136,7 @@ export function Hero() {
           {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+            className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
           >
             {hero.headlineStart}{" "}
             <span className="bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
@@ -112,10 +152,10 @@ export function Hero() {
             {hero.subheadline}
           </motion.p>
 
-          {/* Primary CTAs & Social Icons */}
+          {/* Primary CTAs, Copy for Agents & Social Icons */}
           <motion.div
             variants={itemVariants}
-            className="mt-9 flex flex-wrap items-center gap-3.5"
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a
               href="#projects"
@@ -129,11 +169,30 @@ export function Hero() {
               href={site.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:bg-surface-elevated"
+              className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:bg-surface-elevated"
             >
               <Download className="h-4 w-4 text-accent" />
               <span>{hero.secondaryCtaLabel}</span>
             </a>
+
+            <button
+              type="button"
+              onClick={handleCopyForAgents}
+              title="Copy structured Markdown summary for AI agents & recruiters"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-3.5 py-2.5 font-mono text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground"
+            >
+              {copiedAgent ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Bot className="h-3.5 w-3.5 text-accent-cyan" />
+                  <span>Copy for agents</span>
+                </>
+              )}
+            </button>
 
             <div className="flex items-center gap-2 pl-1">
               <a
@@ -141,7 +200,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -150,7 +209,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>

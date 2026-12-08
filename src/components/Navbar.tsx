@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "next-themes";
-import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { FileText, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const emptySubscribe = () => () => {};
@@ -15,12 +15,11 @@ export function Navbar() {
     () => true,
     () => false
   );
-  const [activeSection, setActiveSection] = useState<string>("about");
+  const [activeSection, setActiveSection] = useState<string>("experience");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Track active section with IntersectionObserver for layoutId nav pill
   useEffect(() => {
-    const sectionIds = portfolioData.navLinks.map((link) => link.id);
+    const sectionIds = portfolioData.topNavLinks.map((link) => link.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -38,7 +37,7 @@ export function Navbar() {
         }
       },
       {
-        rootMargin: "-35% 0px -50% 0px",
+        rootMargin: "-30% 0px -55% 0px",
         threshold: [0.1, 0.25, 0.5],
       }
     );
@@ -47,7 +46,6 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile drawer on Escape
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -61,29 +59,33 @@ export function Navbar() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
+  const openCommandPalette = () => {
+    window.dispatchEvent(new CustomEvent("open-command-palette"));
+  };
+
   return (
     <>
-      <header className="fixed top-4 right-0 left-0 z-40 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-border-subtle bg-canvas/80 backdrop-blur-xl">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-border-subtle bg-surface/75 px-3 py-2 shadow-lg shadow-black/5 backdrop-blur-xl dark:shadow-black/30"
+          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
         >
-          {/* Brand Monogram */}
+          {/* Left: Brand Monogram + Name */}
           <a
             href="#top"
-            className="group flex items-center gap-2.5 rounded-full px-2 py-1 text-sm font-semibold tracking-tight transition-colors hover:text-accent"
+            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight transition-colors hover:text-accent"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border-strong bg-surface-elevated font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent/50 group-hover:text-accent">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent/50 group-hover:text-accent">
               {portfolioData.site.monogram}
             </span>
-            <span className="hidden text-xs font-medium text-muted sm:inline">
+            <span className="hidden font-mono text-xs font-medium tracking-wider text-foreground uppercase sm:inline">
               {portfolioData.site.name}
             </span>
           </a>
 
-          {/* Desktop Section Links with layoutId indicator */}
+          {/* Center: Top Navigation Links with layoutId indicator */}
           <div className="hidden items-center gap-1 md:flex">
-            {portfolioData.navLinks.map((item) => {
+            {portfolioData.topNavLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
@@ -114,24 +116,19 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Right Controls: Theme Toggle, Resume CTA, Mobile Menu */}
+          {/* Right Controls: Search Ctrl+K, Resume CTA, Theme Toggle, Mobile Drawer */}
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle color theme (shortcut: T)"
-              title="Toggle theme (T)"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-elevated/70 text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              onClick={openCommandPalette}
+              aria-label="Search portfolio (Ctrl+K)"
+              className="hidden items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground sm:inline-flex"
             >
-              {mounted ? (
-                resolvedTheme === "dark" ? (
-                  <Sun className="h-3.5 w-3.5" />
-                ) : (
-                  <Moon className="h-3.5 w-3.5" />
-                )
-              ) : (
-                <span className="h-3.5 w-3.5" />
-              )}
+              <Search className="h-3.5 w-3.5" />
+              <span>Search</span>
+              <kbd className="rounded border border-border-strong bg-surface-elevated px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                Ctrl K
+              </kbd>
             </button>
 
             <a
@@ -146,10 +143,28 @@ export function Navbar() {
 
             <button
               type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle color theme (shortcut: T)"
+              title="Toggle theme (T)"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
+            >
+              {mounted ? (
+                resolvedTheme === "dark" ? (
+                  <Sun className="h-3.5 w-3.5" />
+                ) : (
+                  <Moon className="h-3.5 w-3.5" />
+                )
+              ) : (
+                <span className="h-3.5 w-3.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface-elevated text-foreground md:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-foreground md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" />
@@ -180,8 +195,23 @@ export function Navbar() {
               onClick={(e) => e.stopPropagation()}
               className="mx-4 mt-20 rounded-2xl border border-border-strong bg-surface p-4 shadow-2xl"
             >
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openCommandPalette();
+                }}
+                className="mb-3 flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface-elevated/70 px-4 py-2.5 text-xs text-muted"
+              >
+                <span className="flex items-center gap-2">
+                  <Search className="h-3.5 w-3.5" />
+                  <span>Quick Search...</span>
+                </span>
+                <kbd className="font-mono text-[10px]">Ctrl K</kbd>
+              </button>
+
               <div className="flex flex-col gap-1">
-                {portfolioData.navLinks.map((item) => {
+                {portfolioData.onThisPageLinks.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
                     <a
@@ -192,7 +222,7 @@ export function Navbar() {
                         setMobileOpen(false);
                       }}
                       className={[
-                        "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+                        "flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
                         isActive
                           ? "bg-surface-elevated text-foreground"
                           : "text-muted hover:bg-surface-elevated/60 hover:text-foreground",
