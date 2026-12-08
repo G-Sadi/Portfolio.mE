@@ -147,8 +147,8 @@ export const portfolioData: PortfolioData = {
   site: {
     initial: "S",
     brandWordmark: "SADI",
-    name: "Sadi",
-    role: "CSE Undergraduate · Full-Stack & Systems Developer", // [EDIT_HERE]
+    name: "Monjir Bin Morshed Sadi",
+    role: "CSE Undergraduate (1st Year) · Web & Systems Learner",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://g-sadi.github.io/Portfolio.mE",
     description:
       "Portfolio of Sadi (MBM Sadi), a Computer Science & Engineering student building resilient full-stack applications, distributed systems, and high-craft developer interfaces.",
@@ -199,8 +199,8 @@ export const portfolioData: PortfolioData = {
 
   about: {
     paragraphs: [
-      "I'm Sadi, a Computer Science & Engineering undergraduate focused on backend systems, full-stack web architecture, and clean developer interfaces. I enjoy turning product ideas into fast, reliable software—from schema design and API contracts to deployment.",
-      "My core stack is TypeScript, Next.js, Node.js, PostgreSQL, and Go/Python. Whether I'm debugging query plans, building real-time collaborative workspaces, or tuning UI motion for zero layout shift, I prioritize clarity, measurable performance, and ownership after shipping.",
+      "I'm Monjir Bin Morshed Sadi, a 1st-year, 1st-semester Computer Science & Engineering undergraduate at Mymensingh Engineering College (Session 2025–26). I'm building strong programming foundations in C and web fundamentals in HTML5 and CSS.",
+      "I use Git and GitHub for version control and project shipping, and I'm actively learning Python, Node.js, Firebase, Vercel, and npm as I grow toward full-stack software engineering.",
     ],
   },
 
@@ -368,22 +368,13 @@ export const portfolioData: PortfolioData = {
       category: "Languages",
       items: [
         { name: "C" },
-        { name: "C++" },
-        { name: "TypeScript" },
-        { name: "JavaScript" },
-        { name: "Python" },
-        { name: "Go" },
-        { name: "SQL" },
+        { name: "Python", learning: true },
       ],
     },
     {
       number: "02",
       category: "Frontend",
       items: [
-        { name: "React.js" },
-        { name: "Next.js" },
-        { name: "Tailwind CSS" },
-        { name: "Framer Motion" },
         { name: "HTML5" },
         { name: "CSS" },
       ],
@@ -392,51 +383,24 @@ export const portfolioData: PortfolioData = {
       number: "03",
       category: "Backend & APIs",
       items: [
-        { name: "Node.js" },
-        { name: "FastAPI" },
-        { name: "REST APIs" },
-        { name: "gRPC" },
-        { name: "WebSockets" },
-        { name: "Webhooks" },
-        { name: "Zod" },
+        { name: "Node.js", learning: true },
       ],
     },
     {
       number: "04",
       category: "Data & Infra",
       items: [
-        { name: "PostgreSQL" },
-        { name: "Redis" },
-        { name: "Supabase" },
-        { name: "Vercel" },
-        { name: "Docker" },
-        { name: "Linux" },
-        { name: "Kafka", learning: true },
-        { name: "Kubernetes", learning: true },
+        { name: "Firebase", learning: true },
+        { name: "Vercel", learning: true },
       ],
     },
     {
       number: "05",
-      category: "Auth & Security",
+      category: "Testing & Tools",
       items: [
-        { name: "JWT Authentication" },
-        { name: "OAuth 2.0" },
-        { name: "Role-Based Access" },
-        { name: "Row-Level Security" },
-        { name: "Session Management" },
-      ],
-    },
-    {
-      number: "06",
-      category: "Scale, Testing & Tools",
-      items: [
-        { name: "Composite Indexing" },
-        { name: "Cursor Pagination" },
-        { name: "Rate Limiting" },
-        { name: "k6 Load Testing" },
-        { name: "Vitest" },
-        { name: "Playwright" },
-        { name: "Git & GitHub" },
+        { name: "Git" },
+        { name: "GitHub" },
+        { name: "npm", learning: true },
       ],
     },
   ],
@@ -473,10 +437,24 @@ export const portfolioData: PortfolioData = {
   education: [
     {
       id: "bsc-cse",
-      institution: "[EDIT_HERE] University Name",
-      degree: "B.Sc. in Computer Science & Engineering",
-      period: "2023 – 2027", // [EDIT_HERE]
-      gpa: "CGPA 3.88 / 4.0", // [EDIT_HERE]
+      institution: "Mymensingh Engineering College",
+      degree: "B.Sc. in Computer Science and Engineering (1st Year, 1st Semester)",
+      period: "2026 – 2030 (Session 2025–26)",
+      gpa: "Undergraduate",
+    },
+    {
+      id: "hsc",
+      institution: "Higher Secondary Certificate (HSC)",
+      degree: "Science",
+      period: "Completed",
+      gpa: "GPA 5.00 / 5.00",
+    },
+    {
+      id: "ssc",
+      institution: "Secondary School Certificate (SSC)",
+      degree: "Science",
+      period: "Completed",
+      gpa: "GPA 4.78 / 5.00",
     },
   ],
 
