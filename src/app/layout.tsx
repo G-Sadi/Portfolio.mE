@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Pixelify_Sans } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Providers } from "@/components/Providers";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -18,12 +18,19 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const pixelifySans = Pixelify_Sans({
+  variable: "--font-pixelify",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
 const siteUrl = portfolioData.site.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${portfolioData.site.name} — ${portfolioData.site.role}`,
+    default: `${portfolioData.site.name} | ${portfolioData.site.role}`,
     template: `%s | ${portfolioData.site.name}`,
   },
   description: portfolioData.site.description,
@@ -34,13 +41,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: `${portfolioData.site.name} — Software & Systems Portfolio`,
+    title: `${portfolioData.site.name} | Software & Systems Developer`,
     description: portfolioData.site.description,
     siteName: portfolioData.site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolioData.site.name} — Software & Systems Portfolio`,
+    title: `${portfolioData.site.name} | Software & Systems Developer`,
     description: portfolioData.site.description,
   },
   robots: {
@@ -65,20 +72,10 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${geistSans.variable} ${jetbrainsMono.variable} ${pixelifySans.variable} h-full`}
     >
       <body className="relative min-h-full bg-canvas text-foreground antialiased">
         <Providers>
-          {/* Ambient dot-grid & faint noise layers */}
-          <div
-            aria-hidden="true"
-            className="bg-dot-grid pointer-events-none fixed inset-0 -z-20"
-          />
-          <div
-            aria-hidden="true"
-            className="bg-noise pointer-events-none fixed inset-0 -z-20 opacity-[0.025]"
-          />
-
           <ScrollProgress />
           <CustomCursor />
           {children}
