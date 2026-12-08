@@ -1,15 +1,16 @@
 export type ProjectCategory = "All" | "Full-Stack" | "AI / Systems" | "Open Source";
 
 export interface SiteConfig {
-  /** Brand monogram shown in the navbar and footer */
-  monogram: string;
+  /** Single-letter emblem & brand wordmark shown in hero & navbar */
+  initial: string;
+  brandWordmark: string;
   /** Full display name */
   name: string;
-  /** Short role/headline used in SEO titles and footer */
+  /** Short role/headline used in hero & SEO */
   role: string;
-  /** Canonical base URL (falls back to NEXT_PUBLIC_SITE_URL) */
+  /** Canonical base URL */
   url: string;
-  /** Short meta description for search engines & social previews */
+  /** Short meta description */
   description: string;
   /** SEO keywords */
   keywords: string[];
@@ -17,7 +18,7 @@ export interface SiteConfig {
   resumeUrl: string;
   /** Primary contact email */
   email: string;
-  /** GitHub handle without @ (used for Contributions section) */
+  /** GitHub handle without @ */
   githubUsername: string;
   /** Social handles and profile URLs */
   socials: {
@@ -29,45 +30,15 @@ export interface SiteConfig {
   craftedIn: string;
 }
 
-export interface HeroTerminalTab {
-  id: string;
-  filename: string;
-  language: string;
-  lines: Array<{
-    key?: string;
-    value: string;
-    accent?: "indigo" | "cyan" | "emerald" | "muted";
-  }>;
-}
-
 export interface HeroData {
-  availabilityText: string;
-  onlineBadgeText: string;
+  greeting: string;
+  onlineCount: number;
+  statusTitle: string;
   isAvailable: boolean;
-  eyebrow: string;
-  headlineStart: string;
-  headlineAccent: string;
-  subheadline: string;
-  primaryCtaLabel: string;
-  secondaryCtaLabel: string;
-  terminalTitle: string;
-  terminalTabs: HeroTerminalTab[];
-}
-
-export interface BentoHighlight {
-  id: string;
-  label: string;
-  value: string;
-  detail: string;
-  badge?: string;
-  icon: "layers" | "cpu" | "terminal" | "globe";
 }
 
 export interface AboutData {
-  eyebrow: string;
-  title: string;
   paragraphs: string[];
-  highlights: BentoHighlight[];
 }
 
 export interface ExperienceItem {
@@ -101,7 +72,6 @@ export interface ProjectItem {
   year: string;
   githubUrl: string;
   liveUrl?: string;
-  featured?: boolean;
   caseStudy: ProjectCaseStudy;
 }
 
@@ -113,16 +83,12 @@ export interface SkillItem {
 export interface SkillGroup {
   number: string;
   category: string;
-  subtitle: string;
   items: SkillItem[];
 }
 
 export interface ContributionsData {
-  eyebrow: string;
-  title: string;
-  totalLastYear: number; // [EDIT_HERE] Update with your GitHub yearly contributions
+  totalLastYear: number;
   streakDays: number;
-  note: string;
 }
 
 export interface AchievementItem {
@@ -130,7 +96,6 @@ export interface AchievementItem {
   title: string;
   detail: string;
   date: string;
-  badge: string;
 }
 
 export interface EducationItem {
@@ -138,32 +103,14 @@ export interface EducationItem {
   institution: string;
   degree: string;
   period: string;
-  location: string;
   gpa: string;
-  coursework: string[];
-  highlights: string[];
-}
-
-export interface ReachRegion {
-  id: string;
-  label: string;
-  timezone: string;
-  overlapNote: string;
-  /** SVG coordinates on 1000x480 Equirectangular map */
-  x: number;
-  y: number;
-  status: "Primary" | "High Overlap" | "Async Ready";
 }
 
 export interface ContactData {
-  eyebrow: string;
-  title: string;
-  description: string;
+  reachTitle: string;
   scrolledTooFarTitle: string;
   scrolledTooFarSubtitle: string;
   responseSla: string;
-  baseTimezone: string;
-  regions: ReachRegion[];
 }
 
 export interface FooterQuote {
@@ -191,43 +138,44 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 /**
  * ============================================================================
- * CENTRALIZED PORTFOLIO DATA
+ * CENTRALIZED PORTFOLIO DATA — SADI
  * ----------------------------------------------------------------------------
- * Search for `[EDIT_HERE]` to personalize every field in ~2 minutes without
- * touching any UI component files.
+ * Search for `[EDIT_HERE]` to update any remaining custom details in ~2 mins.
  * ============================================================================
  */
 export const portfolioData: PortfolioData = {
   site: {
-    monogram: "AR", // [EDIT_HERE] Your 2-letter monogram
-    name: "Aarav Rahman", // [EDIT_HERE] Your full name
-    role: "Computer Science & Engineering Student · Full-Stack & Systems", // [EDIT_HERE]
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://aarav-portfolio.vercel.app", // [EDIT_HERE]
+    initial: "S",
+    brandWordmark: "SADI",
+    name: "Sadi",
+    role: "CSE Undergraduate · Full-Stack & Systems Developer", // [EDIT_HERE]
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://g-sadi.github.io/Portfolio.mE",
     description:
-      "Portfolio of [EDIT_HERE: Aarav Rahman], a Computer Science & Engineering student building low-latency web systems, distributed backends, and developer tooling.",
+      "Portfolio of Sadi (MBM Sadi), a Computer Science & Engineering student building resilient full-stack applications, distributed systems, and high-craft developer interfaces.",
     keywords: [
+      "Sadi",
+      "MBM Sadi",
       "Computer Science Portfolio",
       "Software Engineer",
       "Full-Stack Developer",
       "Next.js",
       "TypeScript",
-      "Systems Engineering",
     ],
-    resumeUrl: `${basePath}/resume.pdf`, // [EDIT_HERE] Place your PDF at public/resume.pdf or set an external URL
-    email: "aarav.rahman@example.edu", // [EDIT_HERE] Your primary contact email
-    githubUsername: "EDIT_HERE_username", // [EDIT_HERE] Your GitHub username (without @)
+    resumeUrl: `${basePath}/resume.pdf`, // [EDIT_HERE] Replace public/resume.pdf with your resume
+    email: "monjirsadi2@gmail.com",
+    githubUsername: "G-Sadi",
     socials: {
-      github: "https://github.com/EDIT_HERE_username", // [EDIT_HERE]
+      github: "https://github.com/G-Sadi",
       linkedin: "https://linkedin.com/in/EDIT_HERE_username", // [EDIT_HERE]
       x: "https://x.com/EDIT_HERE_username", // [EDIT_HERE]
     },
-    craftedIn: "[EDIT_HERE] Dhaka, Bangladesh", // [EDIT_HERE]
+    craftedIn: "Dhaka, Bangladesh", // [EDIT_HERE]
   },
 
   topNavLinks: [
     { id: "experience", label: "Experience" },
     { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
+    { id: "stack", label: "Skills" },
     { id: "reach", label: "Reach" },
   ],
 
@@ -235,104 +183,24 @@ export const portfolioData: PortfolioData = {
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
     { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
+    { id: "stack", label: "Skills" },
     { id: "contributions", label: "Contributions" },
     { id: "achievements", label: "Achievements" },
     { id: "education", label: "Education" },
-    { id: "reach", label: "Global reach" },
+    { id: "reach", label: "Reach" },
   ],
 
   hero: {
-    availabilityText: "Open to Software Engineering Roles & 2026 Internships", // [EDIT_HERE]
-    onlineBadgeText: "1 online · UTC+6", // [EDIT_HERE]
+    greeting: "Hello, visitor",
+    onlineCount: 1,
+    statusTitle: "Open to Software Engineering Roles & 2026 Internships",
     isAvailable: true,
-    eyebrow: "B.Sc. Computer Science & Engineering · Class of 2027", // [EDIT_HERE]
-    headlineStart: "Engineering resilient systems &",
-    headlineAccent: "high-craft web software.",
-    subheadline:
-      "[EDIT_HERE] I'm a Computer Science & Engineering undergraduate focused on distributed backends, type-safe full-stack products, and tactile developer interfaces.",
-    primaryCtaLabel: "View Projects",
-    secondaryCtaLabel: "Download Resume",
-    terminalTitle: "engineer@portfolio: ~",
-    terminalTabs: [
-      {
-        id: "whoami",
-        filename: "whoami.ts",
-        language: "TypeScript",
-        lines: [
-          { key: "name", value: '"[EDIT_HERE] Aarav Rahman"', accent: "cyan" },
-          { key: "degree", value: '"B.Sc. Computer Science & Engineering"', accent: "indigo" },
-          { key: "focus", value: '["Systems", "Full-Stack", "Applied AI"]', accent: "emerald" },
-          { key: "location", value: '"[EDIT_HERE] Dhaka / Remote"', accent: "muted" },
-          { key: "status", value: '"Open to SWE Internships & New Grad"', accent: "emerald" },
-        ],
-      },
-      {
-        id: "stack",
-        filename: "stack.json",
-        language: "JSON",
-        lines: [
-          { key: "languages", value: '["TypeScript", "Go", "Python", "C++"]', accent: "cyan" },
-          { key: "frontend", value: '["Next.js", "React", "Tailwind", "Motion"]', accent: "indigo" },
-          { key: "backend", value: '["Node.js", "FastAPI", "gRPC", "PostgreSQL"]', accent: "emerald" },
-          { key: "infra", value: '["Docker", "Redis", "Linux", "Vercel"]', accent: "muted" },
-        ],
-      },
-      {
-        id: "focus",
-        filename: "focus.sh",
-        language: "Shell",
-        lines: [
-          { value: "# Current engineering priorities", accent: "muted" },
-          { value: "$ cargo bench --workspace distributed-kv", accent: "cyan" },
-          { value: "→ p99 read latency: 1.8ms across 3 Raft nodes", accent: "emerald" },
-          { value: "$ next build --strict", accent: "indigo" },
-          { value: "→ Zero layout shift · 100 Lighthouse Perf", accent: "emerald" },
-        ],
-      },
-    ],
   },
 
   about: {
-    eyebrow: "About & Philosophy",
-    title: "Systems thinking from kernel primitives to pixel precision.",
     paragraphs: [
-      "[EDIT_HERE] I approach software engineering as a single continuous stack: strong data structures, clean schema design, and predictable state management underneath, paired with calm, responsive interfaces on top.",
-      "[EDIT_HERE] Whether I'm tuning query plans in PostgreSQL, implementing Raft consensus for a systems lab, or crafting 60fps spring interactions in React, I optimize for clarity, measurable latency, and long-term maintainability.",
-    ],
-    highlights: [
-      {
-        id: "shipped",
-        label: "Shipped Systems",
-        value: "14+ Projects", // [EDIT_HERE]
-        detail: "Production web apps, CLI tools, and distributed labs open-sourced on GitHub.",
-        badge: "Production",
-        icon: "layers",
-      },
-      {
-        id: "dsa",
-        label: "Algorithms & DSA",
-        value: "550+ Solved", // [EDIT_HERE]
-        detail: "Consistent problem-solving across LeetCode & Codeforces (graphs, DP, trees).",
-        badge: "Top 12%",
-        icon: "cpu",
-      },
-      {
-        id: "focus",
-        label: "Core Focus",
-        value: "Full-Stack & Systems", // [EDIT_HERE]
-        detail: "Next.js App Router, Go/Node microservices, and high-throughput APIs.",
-        badge: "Architecture",
-        icon: "terminal",
-      },
-      {
-        id: "location",
-        label: "Location & Timezone",
-        value: "UTC+6 · Remote Ready", // [EDIT_HERE]
-        detail: "Flexible overlap for US, EU, and APAC engineering teams.",
-        badge: "Available",
-        icon: "globe",
-      },
+      "I'm Sadi, a Computer Science & Engineering undergraduate focused on backend systems, full-stack web architecture, and clean developer interfaces. I enjoy turning product ideas into fast, reliable software—from schema design and API contracts to deployment.",
+      "My core stack is TypeScript, Next.js, Node.js, PostgreSQL, and Go/Python. Whether I'm debugging query plans, building real-time collaborative workspaces, or tuning UI motion for zero layout shift, I prioritize clarity, measurable performance, and ownership after shipping.",
     ],
   },
 
@@ -346,30 +214,29 @@ export const portfolioData: PortfolioData = {
       duration: "4 months",
       location: "Remote",
       summary:
-        "Owned internal observability dashboards and optimized API gateway caching across customer-facing microservices.",
+        "Delivered production full-stack features end to end: API design, PostgreSQL schema optimization, frontend dashboards, and automated testing.",
       expandedDetails: [
-        "Reduced p95 dashboard query latency by 42% by migrating heavy report endpoints to incremental server-side aggregations and composite Postgres indexes.",
-        "Implemented cursor-based pagination and response compression on high-traffic telemetry endpoints validated under k6 load testing.",
-        "Shipped automated GitHub Actions canary checks catching schema drift and contract regressions prior to production deploys.",
+        "Reduced p95 API latency by 42% by adding composite database indexes, cursor pagination, and response caching.",
+        "Optimized heavy dashboard endpoints under k6 load testing to eliminate traffic-spike bottlenecks.",
+        "Shipped automated CI checks catching schema and contract regressions before production deployment.",
       ],
-      techStack: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Redis", "k6"],
+      techStack: ["TypeScript", "React.js", "Next.js", "Node.js", "PostgreSQL"],
     },
     {
-      id: "acm-lead",
-      role: "Technical Lead — Computing Society", // [EDIT_HERE]
-      company: "[EDIT_HERE] University CSE Developer Club",
+      id: "tech-lead",
+      role: "Technical Lead — CSE Computing Society", // [EDIT_HERE]
+      company: "[EDIT_HERE] University Developer Club",
       employmentType: "Leadership, Campus",
       period: "Sep 2024 — Present", // [EDIT_HERE]
       duration: "15 months",
       location: "Campus",
       summary:
-        "Mentor junior undergraduates on full-stack architecture, Git workflows, code review standards, and algorithmic problem solving.",
+        "Mentored undergraduate developers on full-stack architecture, Git workflows, code reviews, and competitive programming.",
       expandedDetails: [
-        "Designed and led weekly systems & TypeScript workshops attended by 80+ students each semester.",
-        "Maintained the society's open-source workshop starter templates, CI test suites, and automated grading runners.",
-        "Coordinated 36-hour campus hackathon infrastructure including team judging portals and real-time submission tracking.",
+        "Led weekly hands-on TypeScript, React, and systems architecture workshops for 80+ CSE students.",
+        "Built and maintained open-source starter templates and automated grading workflows.",
       ],
-      techStack: ["TypeScript", "React", "Docker", "GitHub Actions", "Linux"],
+      techStack: ["TypeScript", "Next.js", "Docker", "GitHub Actions", "Linux"],
     },
     {
       id: "uta-cse",
@@ -380,120 +247,117 @@ export const portfolioData: PortfolioData = {
       duration: "12 months",
       location: "Campus",
       summary:
-        "Facilitated lab sections and office hours for Data Structures, Algorithms, and Object-Oriented Systems.",
+        "Conducted lab sessions and code debugging hours for Data Structures, Algorithms, and Object-Oriented Programming.",
       expandedDetails: [
-        "Guided 120+ sophomores through debugging pointer memory leaks, recursion invariants, and graph traversal complexity.",
-        "Authored unit-test harnesses for programming assignments to surface edge-case failures clearly.",
+        "Guided 120+ students through pointer debugging, graph traversal invariants, and algorithmic complexity analysis.",
+        "Authored automated unit-test harnesses for programming assignments to catch edge-case failures early.",
       ],
-      techStack: ["C++", "Java", "Data Structures", "Algorithms"],
+      techStack: ["C++", "Java", "Python", "Algorithms"],
     },
   ],
 
   projects: [
     {
       id: "pulse-telemetry",
-      title: "PulseTrace — Edge Telemetry Engine",
-      statusLabel: "Live · Engine",
+      title: "PulseTrace",
+      statusLabel: "Live · Telemetry Engine",
       category: "AI / Systems",
       impactSummary:
-        "Sub-second distributed log & trace ingestion pipeline processing 25k events/sec with automated anomaly clustering.",
-      techStack: ["Go", "ClickHouse", "Next.js", "TypeScript", "Redis Streams"],
+        "Sub-second distributed log and trace ingestion pipeline processing 25k events/sec with automated anomaly clustering.",
+      techStack: ["Go", "ClickHouse", "Next.js", "TypeScript", "Redis"],
       metrics: "25k events/sec · <12ms p95",
       year: "2026",
-      githubUrl: "https://github.com/EDIT_HERE_username/pulsetrace", // [EDIT_HERE]
+      githubUrl: "https://github.com/G-Sadi/pulsetrace", // [EDIT_HERE]
       liveUrl: "https://pulsetrace-demo.vercel.app", // [EDIT_HERE]
-      featured: true,
       caseStudy: {
         problem:
-          "[EDIT_HERE] Student-run services lacked an affordable, low-overhead way to correlate HTTP request traces with runtime anomalies without drowning in noisy raw logs.",
+          "Student-run services lacked a low-overhead way to correlate HTTP traces with runtime anomalies without drowning in raw log noise.",
         architecture:
-          "Built a lightweight Go ingestion collector buffering OpenTelemetry spans into Redis Streams, batch-flushing columnar partitions into ClickHouse, and streaming live aggregations to a Next.js dashboard via Server-Sent Events.",
+          "Go ingestion collector buffering OpenTelemetry spans into Redis Streams, batch-flushing columnar partitions into ClickHouse, and streaming live aggregations to Next.js via SSE.",
         decisions: [
-          "Replaced synchronous JSON-per-row inserts with 50ms micro-batched Go worker pools, cutting ClickHouse write amplification by 14x.",
-          "Implemented rolling z-score + cosine similarity clustering on error signatures to group cascading failures into single incidents.",
-          "Used virtualized canvas sparklines in the dashboard so rendering 10k trace spans stays locked at 60fps.",
+          "Replaced synchronous per-row inserts with 50ms micro-batched Go worker pools, cutting write amplification by 14x.",
+          "Implemented rolling z-score clustering on error signatures to group cascading failures into single incidents.",
+          "Used virtualized sparklines so rendering 10k trace spans remains locked at 60fps.",
         ],
         outcome:
-          "Sustained 25,000 ingested spans/sec on a single 2-vCPU instance with median dashboard query times under 12ms.",
+          "Sustained 25,000 spans/sec on a 2-vCPU node with median dashboard query times under 12ms.",
       },
     },
     {
       id: "verve-collab",
-      title: "Verve — Local-First Collaborative Docs",
-      statusLabel: "Live · Workspace",
+      title: "Verve Docs",
+      statusLabel: "Live · Local-First Workspace",
       category: "Full-Stack",
       impactSummary:
-        "CRDT-backed real-time markdown & architecture diagram workspace with instant offline edits and zero merge conflicts.",
+        "CRDT-backed real-time markdown and technical diagram workspace with instant offline edits and zero merge conflicts.",
       techStack: ["TypeScript", "Next.js", "Yjs", "WebSockets", "PostgreSQL"],
       metrics: "0ms local lag · E2E synced",
       year: "2025",
-      githubUrl: "https://github.com/EDIT_HERE_username/verve-docs", // [EDIT_HERE]
+      githubUrl: "https://github.com/G-Sadi/verve-docs", // [EDIT_HERE]
       liveUrl: "https://verve-docs.vercel.app", // [EDIT_HERE]
-      featured: true,
       caseStudy: {
         problem:
-          "[EDIT_HERE] Standard cloud editors stall on flaky campus Wi-Fi and drop edits when multiple teammates refactor shared technical specs simultaneously.",
+          "Standard cloud editors stall on unstable Wi-Fi and drop edits when multiple teammates refactor shared technical specs simultaneously.",
         architecture:
-          "Paired IndexedDB local persistence with Yjs CRDT state vectors synchronized over a stateless WebSocket relay and compacted periodically into PostgreSQL snapshots.",
+          "Paired IndexedDB local persistence with Yjs CRDT state vectors synchronized over a stateless WebSocket relay and compacted into PostgreSQL snapshots.",
         decisions: [
-          "Adopted binary delta encoding over WebSockets instead of full-document JSON diffs, shrinking average sync payloads by 88%.",
-          "Added optimistic cursor presence awareness decoupled from React component state via shared mutable refs.",
-          "Implemented deterministic snapshot compaction triggers every 200 updates to keep cold room joins under 90ms.",
+          "Adopted binary delta encoding over WebSockets instead of full JSON diffs, shrinking sync payloads by 88%.",
+          "Decoupled cursor presence awareness from React state via shared mutable refs.",
+          "Triggered deterministic snapshot compaction every 200 updates to keep cold room joins under 90ms.",
         ],
         outcome:
-          "Adopted by 120+ classmates for hackathon specs and lab reports with zero reported data loss across offline/online transitions.",
+          "Used by 120+ peers for hackathon specs and lab reports with zero data loss across offline/online transitions.",
       },
     },
     {
       id: "raft-kv",
-      title: "KvRaft — Fault-Tolerant Key-Value Store",
-      statusLabel: "OSS · Distributed",
+      title: "KvRaft",
+      statusLabel: "OSS · Distributed Store",
       category: "Open Source",
       impactSummary:
-        "Clean-room Go implementation of the Raft consensus algorithm with WAL log compaction and deterministic Chaos partition tests.",
+        "Clean-room Go implementation of the Raft consensus algorithm with WAL log compaction and deterministic partition testing.",
       techStack: ["Go", "gRPC", "Protobuf", "Docker", "GitHub Actions"],
       metrics: "100% partition test pass",
       year: "2025",
-      githubUrl: "https://github.com/EDIT_HERE_username/kvraft-go", // [EDIT_HERE]
-      featured: true,
+      githubUrl: "https://github.com/G-Sadi/kvraft-go", // [EDIT_HERE]
       caseStudy: {
         problem:
-          "[EDIT_HERE] Understanding distributed consensus theoretically differs sharply from handling split-brain elections, stale term RPCs, and crash recovery in real code.",
+          "Theoretical distributed consensus differs sharply from handling split-brain elections, stale term RPCs, and crash recovery in real code.",
         architecture:
-          "Designed a deterministic Raft state machine with separated network transport (gRPC), write-ahead log persistence, and automated fault-injection harnesses simulating packet drops and asymmetric partitions.",
+          "Deterministic Raft state machine with separated gRPC transport, WAL persistence, and automated fault-injection harnesses simulating asymmetric partitions.",
         decisions: [
           "Isolated election and heartbeat timers behind a testable clock interface so CI runs deterministic failure scenarios in seconds.",
           "Implemented linearizable reads via ReadIndex heartbeats rather than full log appends, doubling read throughput.",
           "Added snapshot installation RPCs to cap WAL disk growth under continuous write load.",
         ],
         outcome:
-          "Starred by 90+ developers on GitHub and used as a reference study repository for distributed systems coursework.",
+          "Used as a reference distributed systems study implementation with automated CI chaos verification.",
       },
     },
     {
-      id: "schedulr-ai",
-      title: "Chronos — Academic Graph & Course Planner",
-      statusLabel: "Live · Planner",
+      id: "chronos-planner",
+      title: "Chronos",
+      statusLabel: "Live · Graph Planner",
       category: "Full-Stack",
       impactSummary:
-        "Constraint-solving prerequisite planner using topological DAG traversal and conflict-free timetable synthesis.",
+        "Constraint-solving academic prerequisite planner using topological DAG traversal and conflict-free timetable synthesis.",
       techStack: ["Next.js", "Python", "FastAPI", "Tailwind CSS", "PostgreSQL"],
       metrics: "1,400+ schedules · <40ms",
       year: "2024",
-      githubUrl: "https://github.com/EDIT_HERE_username/chronos-planner", // [EDIT_HERE]
+      githubUrl: "https://github.com/G-Sadi/chronos-planner", // [EDIT_HERE]
       liveUrl: "https://chronos-planner.vercel.app", // [EDIT_HERE]
       caseStudy: {
         problem:
-          "[EDIT_HERE] Students manually cross-referencing PDF course catalogs and timetable sheets routinely hit hidden prerequisite cycles or lab time collisions during registration.",
+          "Students cross-referencing PDF course catalogs routinely hit hidden prerequisite cycles or lab schedule collisions during registration.",
         architecture:
-          "Modeled department prerequisites as a weighted DAG in FastAPI with backtracking constraint pruning, exposed to an interactive React schedule matrix.",
+          "Modeled department prerequisites as a weighted DAG in FastAPI with backtracking constraint pruning exposed to an interactive React matrix.",
         decisions: [
           "Pre-computed transitive prerequisite closures at ingest time so degree-audit checks run in O(1) lookup.",
-          "Ranked valid schedules via tunable preference heuristics (minimal campus gaps, morning/afternoon bias).",
-          "Built keyboard-navigable schedule comparisons so students can diff 3 candidate timetables side-by-side.",
+          "Ranked valid schedules via tunable preference heuristics (minimal campus gaps, time-of-day bias).",
+          "Built keyboard-navigable schedule comparisons for side-by-side timetable diffing.",
         ],
         outcome:
-          "Reduced semester course-planning time from hours to under two minutes during university registration week.",
+          "Reduced semester course-planning time from hours to under two minutes during registration week.",
       },
     },
   ],
@@ -502,56 +366,51 @@ export const portfolioData: PortfolioData = {
     {
       number: "01",
       category: "Languages",
-      subtitle: "Type-safe application code, systems primitives & algorithmic fluency",
       items: [
+        { name: "C" },
+        { name: "C++" },
         { name: "TypeScript" },
         { name: "JavaScript" },
-        { name: "Go" },
         { name: "Python" },
-        { name: "C / C++" },
+        { name: "Go" },
         { name: "SQL" },
-        { name: "Java" },
       ],
     },
     {
       number: "02",
       category: "Frontend",
-      subtitle: "Accessible component systems, motion choreography & state management",
       items: [
-        { name: "Next.js (App Router)" },
-        { name: "React 19" },
+        { name: "React.js" },
+        { name: "Next.js" },
         { name: "Tailwind CSS" },
         { name: "Framer Motion" },
-        { name: "Radix / ARIA" },
-        { name: "HTML5 & CSS" },
-        { name: "Vite" },
+        { name: "HTML5" },
+        { name: "CSS" },
       ],
     },
     {
       number: "03",
       category: "Backend & APIs",
-      subtitle: "Concurrent services, real-time streams & clean API contracts",
       items: [
         { name: "Node.js" },
         { name: "FastAPI" },
-        { name: "REST & OpenAPI" },
-        { name: "gRPC & Protobuf" },
-        { name: "WebSockets & SSE" },
+        { name: "REST APIs" },
+        { name: "gRPC" },
+        { name: "WebSockets" },
         { name: "Webhooks" },
-        { name: "Zod Validation" },
+        { name: "Zod" },
       ],
     },
     {
       number: "04",
       category: "Data & Infra",
-      subtitle: "Storage engines, caching layers & zero-config deployments",
       items: [
         { name: "PostgreSQL" },
         { name: "Redis" },
-        { name: "ClickHouse" },
-        { name: "Docker" },
+        { name: "Supabase" },
         { name: "Vercel" },
-        { name: "Linux / Bash" },
+        { name: "Docker" },
+        { name: "Linux" },
         { name: "Kafka", learning: true },
         { name: "Kubernetes", learning: true },
       ],
@@ -559,36 +418,32 @@ export const portfolioData: PortfolioData = {
     {
       number: "05",
       category: "Auth & Security",
-      subtitle: "Session integrity, tenant isolation & hardened access control",
       items: [
-        { name: "JWT & OAuth 2.0" },
-        { name: "Role-Based Access (RBAC)" },
+        { name: "JWT Authentication" },
+        { name: "OAuth 2.0" },
+        { name: "Role-Based Access" },
         { name: "Row-Level Security" },
         { name: "Session Management" },
-        { name: "Rate Limiting" },
       ],
     },
     {
       number: "06",
-      category: "Scale, Testing & Tooling",
-      subtitle: "Load verification, query tuning & reproducible developer workflows",
+      category: "Scale, Testing & Tools",
       items: [
         { name: "Composite Indexing" },
         { name: "Cursor Pagination" },
+        { name: "Rate Limiting" },
         { name: "k6 Load Testing" },
-        { name: "Vitest / Playwright" },
-        { name: "Git & GitHub Actions" },
-        { name: "ESLint & Strict TS" },
+        { name: "Vitest" },
+        { name: "Playwright" },
+        { name: "Git & GitHub" },
       ],
     },
   ],
 
   contributions: {
-    eyebrow: "Open Source & Activity",
-    title: "Contributions",
-    totalLastYear: 1248, // [EDIT_HERE] Your GitHub contributions count in the last 12 months
+    totalLastYear: 1248, // [EDIT_HERE]
     streakDays: 42, // [EDIT_HERE]
-    note: "Consistent daily shipping across personal systems labs, university tooling, and open-source repositories.",
   },
 
   achievements: [
@@ -596,25 +451,22 @@ export const portfolioData: PortfolioData = {
       id: "hackcse-win",
       title: "1st Place — National University Systems Hackathon (180+ Teams)", // [EDIT_HERE]
       detail:
-        "Built and demoed PulseTrace, a real-time distributed telemetry collector in Go + ClickHouse, within 36 hours.",
+        "Architected and demoed PulseTrace, a real-time distributed telemetry collector in Go + ClickHouse, in 36 hours.",
       date: "Nov 2025",
-      badge: "1st Place",
     },
     {
-      id: "icpc-regional",
+      id: "icpc-finalist",
       title: "Top 10% Finalist — Inter-University Programming Contest", // [EDIT_HERE]
       detail:
         "Solved 7 algorithmic problems across graph theory, dynamic programming, and greedy scheduling under 5-hour constraints.",
       date: "Feb 2025",
-      badge: "Top 10%",
     },
     {
-      id: "deans-list",
+      id: "deans-honors",
       title: "Dean's Honors List — Faculty of Engineering", // [EDIT_HERE]
       detail:
-        "Recognized across consecutive academic semesters for maintaining top-tier standing in core CSE coursework.",
+        "Recognized across consecutive semesters for top-tier academic performance in core CSE subjects.",
       date: "2024 — 2026",
-      badge: "Honors",
     },
   ],
 
@@ -623,72 +475,17 @@ export const portfolioData: PortfolioData = {
       id: "bsc-cse",
       institution: "[EDIT_HERE] University Name",
       degree: "B.Sc. in Computer Science & Engineering",
-      period: "2023 — 2027 (Expected)", // [EDIT_HERE]
-      location: "[EDIT_HERE] Dhaka, Bangladesh",
-      gpa: "[EDIT_HERE] CGPA 3.88 / 4.00",
-      coursework: [
-        "Data Structures & Algorithms",
-        "Operating Systems",
-        "Database Management Systems",
-        "Computer Networks",
-        "Distributed Systems",
-        "Software Engineering",
-      ],
-      highlights: [
-        "Undergraduate Teaching Assistant for Data Structures & Object-Oriented Programming.",
-        "Technical Lead at the Department of CSE Computing Society.",
-      ],
+      period: "2023 – 2027", // [EDIT_HERE]
+      gpa: "CGPA 3.88 / 4.0", // [EDIT_HERE]
     },
   ],
 
   contact: {
-    eyebrow: "Global reach",
-    title: "Collaborate across timezones.",
-    description:
-      "[EDIT_HERE] Based in UTC+6 with flexible engineering overlap across North America, Europe, and APAC. Available for Software Engineering internships, full-stack systems builds, and technical collaborations.",
+    reachTitle: "Reach",
     scrolledTooFarTitle: "Scrolled Too Far",
     scrolledTooFarSubtitle:
-      "If you've read this far, you might be interested in working together — SWE internships, full-stack builds, or talking systems.",
+      "If you've read this far, you might be interested in working with me. Full-time roles, internships, freelance work, or just talking shop.",
     responseSla: "Usually responds within 24h",
-    baseTimezone: "UTC+6 (Dhaka)", // [EDIT_HERE]
-    regions: [
-      {
-        id: "na-east",
-        label: "North America",
-        timezone: "EST / PST",
-        overlapNote: "Morning & evening sync overlap (UTC+6 ↔ US)",
-        x: 245,
-        y: 168,
-        status: "High Overlap",
-      },
-      {
-        id: "eu-west",
-        label: "Europe & UK",
-        timezone: "GMT / CET",
-        overlapNote: "4–6 hrs direct daily working overlap",
-        x: 505,
-        y: 145,
-        status: "High Overlap",
-      },
-      {
-        id: "south-asia",
-        label: "South Asia (Home Base)",
-        timezone: "UTC+6",
-        overlapNote: "Primary engineering hub · Full-day availability",
-        x: 725,
-        y: 220,
-        status: "Primary",
-      },
-      {
-        id: "apac",
-        label: "APAC & Singapore",
-        timezone: "SGT / JST",
-        overlapNote: "Near-identical workday overlap (6–7 hrs)",
-        x: 790,
-        y: 255,
-        status: "High Overlap",
-      },
-    ],
   },
 
   quote: {
@@ -698,8 +495,7 @@ export const portfolioData: PortfolioData = {
 };
 
 /**
- * Generates a clean, LLM/agent-friendly Markdown summary directly from
- * `portfolioData` so the "Copy for agents" Hero button always stays in sync.
+ * Generates a clean Markdown summary for the "Copy for agents" button.
  */
 export function buildAgentProfileMarkdown(): string {
   const { site, about, experience, projects, skills, education } = portfolioData;
@@ -726,10 +522,7 @@ export function buildAgentProfileMarkdown(): string {
     .join("\n");
 
   const eduBlock = education
-    .map(
-      (ed) =>
-        `- **${ed.degree}**, ${ed.institution} (${ed.period} · ${ed.gpa})`
-    )
+    .map((ed) => `- **${ed.degree}**, ${ed.institution} (${ed.period} · ${ed.gpa})`)
     .join("\n");
 
   return [
@@ -746,7 +539,7 @@ export function buildAgentProfileMarkdown(): string {
     `## Experience`,
     expBlock,
     ``,
-    `## Selected Projects`,
+    `## Projects`,
     projectBlock,
     ``,
     `## Skills`,
