@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 
 export function OnThisPageRail() {
-  const [activeId, setActiveId] = useState<string>(
-    portfolioData.onThisPageLinks[0]?.id ?? "about"
-  );
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const ids = portfolioData.onThisPageLinks.map((item) => item.id);
@@ -24,11 +21,12 @@ export function OnThisPageRail() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
+          const nextIdx = ids.indexOf(visible[0].target.id);
+          if (nextIdx >= 0) setActiveIndex(nextIdx);
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
+        rootMargin: "-22% 0px -58% 0px",
         threshold: [0.05, 0.2, 0.45],
       }
     );
@@ -37,48 +35,62 @@ export function OnThisPageRail() {
     return () => observer.disconnect();
   }, []);
 
+  const translateY = activeIndex * 32;
+
   return (
-    <aside
-      aria-label="On this page"
-      className="hidden xl:block"
+    <nav
+      aria-label="Table of contents"
+      style={{ left: "calc(50% + 357.5px + 3rem)" }}
+      className="fixed top-32 z-30 hidden max-h-[calc(100dvh-9rem)] w-44 overflow-y-auto bg-canvas py-2 min-[1180px]:block"
     >
-      <div className="sticky top-28 w-44">
-        <p className="mb-3 font-mono text-[11px] font-medium tracking-wider text-muted uppercase">
-          On this page
-        </p>
-        <ul className="relative space-y-1 border-l border-border-subtle">
-          {portfolioData.onThisPageLinks.map((link) => {
-            const isActive = activeId === link.id;
+      <p className="mb-3 flex items-center gap-3 px-3 text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
+        On this page
+        <span aria-hidden="true" className="h-px flex-1 bg-border-subtle" />
+      </p>
+
+      <div className="relative border-l border-border-subtle">
+        {/* Sliding active highlight pill */}
+        <span
+          aria-hidden="true"
+          style={{ transform: `translateY(${translateY}px)` }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-8 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+        >
+          <span className="block h-full w-full rounded-md bg-surface-elevated ring-1 ring-black/[0.04] dark:ring-white/[0.05]" />
+        </span>
+
+        <ol className="relative">
+          {portfolioData.onThisPageLinks.map((link, idx) => {
+            const isActive = idx === activeIndex;
             return (
               <li key={link.id} className="relative">
-                {isActive && (
-                  <motion.span
-                    layoutId="toc-active-indicator"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 32,
-                    }}
-                    className="absolute top-1 bottom-1 -left-px w-[2px] rounded-full bg-accent-cyan"
-                  />
-                )}
                 <a
                   href={`#${link.id}`}
-                  onClick={() => setActiveId(link.id)}
+                  title={link.label}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => setActiveIndex(idx)}
                   className={[
-                    "block py-1.5 pl-3.5 text-xs transition-colors",
+                    "group flex h-8 items-center px-3 text-[13px] leading-none transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
                     isActive
                       ? "font-medium text-foreground"
                       : "text-muted hover:text-foreground",
                   ].join(" ")}
                 >
-                  {link.label}
+                  <span className="truncate transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 motion-reduce:transition-none">
+                    {link.label}
+                  </span>
                 </a>
               </li>
             );
           })}
-        </ul>
+        </ol>
+
+        {/* Left sliding bar */}
+        <span
+          aria-hidden="true"
+          style={{ transform: `translateY(${translateY}px)` }}
+          className="pointer-events-none absolute top-0 left-0 h-8 w-0.5 -translate-x-px rounded-r-full bg-accent-cyan transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+        />
       </div>
-    </aside>
+    </nav>
   );
 }

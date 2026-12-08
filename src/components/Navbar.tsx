@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "next-themes";
-import { FileText, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 const emptySubscribe = () => () => {};
@@ -15,35 +15,16 @@ export function Navbar() {
     () => true,
     () => false
   );
-  const [activeSection, setActiveSection] = useState<string>("experience");
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = portfolioData.topNavLinks.map((link) => link.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visibleEntries.length > 0 && visibleEntries[0].target.id) {
-          setActiveSection(visibleEntries[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-30% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -59,122 +40,84 @@ export function Navbar() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
-  const openCommandPalette = () => {
-    window.dispatchEvent(new CustomEvent("open-command-palette"));
-  };
-
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border-subtle bg-canvas/80 backdrop-blur-xl">
-        <nav
-          aria-label="Primary navigation"
-          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
+      <div className="sticky top-0 isolate z-50 bg-canvas pt-1">
+        <header
+          data-affix={scrolled ? "true" : "false"}
+          className="relative m-auto mt-1 flex w-full items-center justify-between gap-2 px-4 py-1.5 transition-shadow duration-300 before:absolute before:top-0 before:left-1/2 before:z-[1] before:h-px before:w-screen before:-translate-x-1/2 before:bg-border-subtle before:content-[''] after:absolute after:bottom-0 after:left-1/2 after:z-[1] after:h-px after:w-screen after:-translate-x-1/2 after:bg-border-subtle after:content-[''] data-[affix=true]:shadow-[0_0_16px_0_rgba(0,0,0,0.08)] dark:data-[affix=true]:shadow-[0_0_16px_0_rgba(0,0,0,0.9)]"
         >
-          {/* Left: Brand Monogram + Name */}
-          <a
-            href="#top"
-            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight transition-colors hover:text-accent"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent/50 group-hover:text-accent">
-              {portfolioData.site.monogram}
-            </span>
-            <span className="hidden font-mono text-xs font-medium tracking-wider text-foreground uppercase sm:inline">
-              {portfolioData.site.name}
-            </span>
+          <a href="#top" aria-label="Home" className="group inline-flex items-center gap-2">
+            <h2 className="font-pixel text-2xl tracking-wide text-foreground uppercase transition-colors group-hover:text-accent-cyan">
+              {portfolioData.site.brandWordmark}
+            </h2>
           </a>
 
-          {/* Center: Top Navigation Links with layoutId indicator */}
-          <div className="hidden items-center gap-1 md:flex">
-            {portfolioData.topNavLinks.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
+          <div className="flex items-center gap-4">
+            <nav
+              aria-label="Primary navigation"
+              className="hidden items-center gap-3.5 md:flex"
+            >
+              {portfolioData.topNavLinks.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={() => setActiveSection(item.id)}
-                  className={[
-                    "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
-                    isActive
-                      ? "text-foreground"
-                      : "text-muted hover:text-foreground",
-                  ].join(" ")}
+                  className="text-[15px] font-light text-foreground/90 underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-nav-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-full border border-border-strong bg-surface-elevated"
-                    />
-                  )}
                   {item.label}
                 </a>
-              );
-            })}
-          </div>
+              ))}
+              <a
+                href={portfolioData.site.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[15px] font-light text-foreground/90 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              >
+                Resume
+              </a>
+            </nav>
 
-          {/* Right Controls: Search Ctrl+K, Resume CTA, Theme Toggle, Mobile Drawer */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              aria-label="Search portfolio (Ctrl+K)"
-              className="hidden items-center gap-2 rounded-full border border-border-subtle bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground sm:inline-flex"
-            >
-              <Search className="h-3.5 w-3.5" />
-              <span>Search</span>
-              <kbd className="rounded border border-border-strong bg-surface-elevated px-1.5 py-0.5 font-mono text-[10px] text-muted">
-                Ctrl K
-              </kbd>
-            </button>
-
-            <a
-              href={portfolioData.site.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-medium text-foreground transition-all hover:border-accent hover:bg-accent hover:text-white sm:inline-flex"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Resume</span>
-            </a>
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-border-subtle md:block"
+            />
 
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle color theme (shortcut: T)"
+              aria-label="Toggle theme (shortcut: T)"
               title="Toggle theme (T)"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              className="relative inline-flex size-9 items-center justify-center rounded-md text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
-                  <Sun className="h-3.5 w-3.5" />
+                  <Sun className="size-[18px]" />
                 ) : (
-                  <Moon className="h-3.5 w-3.5" />
+                  <Moon className="size-[18px]" />
                 )
               ) : (
-                <span className="h-3.5 w-3.5" />
+                <span className="size-[18px]" />
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border-subtle bg-surface text-foreground md:hidden"
-            >
-              {mobileOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
-            </button>
+            <div className="relative border-l border-border-subtle pl-3 md:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={mobileOpen ? "Close menu" : "Menu"}
+                aria-expanded={mobileOpen}
+                className="relative inline-flex size-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-elevated"
+              >
+                {mobileOpen ? (
+                  <X className="size-[18px]" />
+                ) : (
+                  <Menu className="size-[18px]" />
+                )}
+              </button>
+            </div>
           </div>
-        </nav>
-      </header>
+        </header>
+      </div>
 
       {/* Mobile Drawer Menu */}
       <AnimatePresence>
@@ -183,70 +126,41 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm md:hidden"
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.div
-              initial={{ opacity: 0, y: -16, scale: 0.98 }}
+              initial={{ opacity: 0, y: -14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 360, damping: 30 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 380, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="mx-4 mt-20 rounded-2xl border border-border-strong bg-surface p-4 shadow-2xl"
+              className="mx-4 mt-16 rounded-xl border border-border-strong bg-surface p-4 shadow-2xl"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openCommandPalette();
-                }}
-                className="mb-3 flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface-elevated/70 px-4 py-2.5 text-xs text-muted"
-              >
-                <span className="flex items-center gap-2">
-                  <Search className="h-3.5 w-3.5" />
-                  <span>Quick Search...</span>
-                </span>
-                <kbd className="font-mono text-[10px]">Ctrl K</kbd>
-              </button>
-
               <div className="flex flex-col gap-1">
-                {portfolioData.onThisPageLinks.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      onClick={() => {
-                        setActiveSection(item.id);
-                        setMobileOpen(false);
-                      }}
-                      className={[
-                        "flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-surface-elevated text-foreground"
-                          : "text-muted hover:bg-surface-elevated/60 hover:text-foreground",
-                      ].join(" ")}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan" />
-                      )}
-                    </a>
-                  );
-                })}
+                {portfolioData.onThisPageLinks.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-3.5 py-2.5 text-sm text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
 
-              <div className="mt-4 border-t border-border-subtle pt-4">
+              <div className="mt-3 border-t border-border-subtle pt-3">
                 <a
                   href={portfolioData.site.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 font-mono text-xs font-medium text-white transition-opacity hover:opacity-90"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-4 py-2 font-mono text-xs font-medium text-canvas transition-opacity hover:opacity-90"
                 >
                   <FileText className="h-3.5 w-3.5" />
-                  <span>Download Resume</span>
+                  <span>Resume</span>
                 </a>
               </div>
             </motion.div>

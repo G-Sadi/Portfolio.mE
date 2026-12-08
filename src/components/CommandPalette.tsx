@@ -70,8 +70,7 @@ export function CommandPalette() {
         icon: "hash",
         onSelect: () => {
           setOpen(false);
-          const el = document.getElementById(section.id);
-          el?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth" });
         },
       })
     );
@@ -154,7 +153,7 @@ export function CommandPalette() {
         id: "action-github",
         group: "Actions",
         label: "Open GitHub Profile",
-        hint: "External",
+        hint: `@${portfolioData.site.githubUsername}`,
         icon: "github",
         onSelect: () => {
           window.open(portfolioData.site.socials.github, "_blank", "noopener,noreferrer");
@@ -208,8 +207,7 @@ export function CommandPalette() {
       }
     } else if (event.key === "Enter") {
       event.preventDefault();
-      const target = filteredItems[safeIndex];
-      target?.onSelect();
+      filteredItems[safeIndex]?.onSelect();
     }
   };
 
@@ -236,6 +234,36 @@ export function CommandPalette() {
 
   return (
     <>
+      {/* Floating Bottom-Center Search Pill matching avesh.tech */}
+      <div className="fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 mx-auto w-fit">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Search"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-border-strong bg-canvas/90 px-5 text-sm font-medium text-foreground shadow-lg backdrop-blur-md transition-transform hover:bg-surface-elevated active:scale-95 md:hidden"
+        >
+          <Search className="size-4" />
+          <span>Search</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Search (Ctrl + K)"
+          aria-keyshortcuts="Control+K Meta+K"
+          className="hidden h-10 items-center justify-center gap-2 rounded-full border border-border-strong bg-canvas/90 px-4 text-sm font-medium whitespace-nowrap text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-surface-elevated md:inline-flex"
+        >
+          <Search className="size-4 text-muted" />
+          <kbd className="rounded-sm bg-surface-elevated px-1.5 py-0.5 font-mono text-xs text-muted">
+            Ctrl
+          </kbd>
+          <kbd className="rounded-sm bg-surface-elevated px-1.5 py-0.5 font-mono text-xs text-muted">
+            K
+          </kbd>
+        </button>
+      </div>
+
+      {/* Command Modal */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -257,7 +285,6 @@ export function CommandPalette() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-xl overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl"
             >
-              {/* Search Input */}
               <div className="flex items-center gap-3 border-b border-border-subtle px-4 py-3.5">
                 <Search className="h-4 w-4 shrink-0 text-muted" />
                 <input
@@ -282,7 +309,6 @@ export function CommandPalette() {
                 </button>
               </div>
 
-              {/* Results */}
               <div className="max-h-[54vh] overflow-y-auto p-2">
                 {filteredItems.length === 0 ? (
                   <p className="px-4 py-8 text-center font-mono text-xs text-muted">
@@ -322,7 +348,7 @@ export function CommandPalette() {
                             <span className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
                               <span>{item.hint}</span>
                               {isSelected && (
-                                <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                                <ArrowUpRight className="h-3.5 w-3.5 text-accent-cyan" />
                               )}
                             </span>
                           </button>
@@ -333,7 +359,6 @@ export function CommandPalette() {
                 )}
               </div>
 
-              {/* Footer Hints */}
               <div className="flex items-center justify-between border-t border-border-subtle bg-surface-elevated/60 px-4 py-2.5 font-mono text-[11px] text-muted">
                 <span>↑↓ navigate · ↵ select</span>
                 <span>Esc close</span>
@@ -343,7 +368,7 @@ export function CommandPalette() {
         )}
       </AnimatePresence>
 
-      {/* Command Action Toast */}
+      {/* Toast */}
       <AnimatePresence>
         {toastText && (
           <motion.div
@@ -353,7 +378,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2.5 shadow-xl backdrop-blur-xl"
+            className="fixed right-5 bottom-20 z-50 flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2.5 shadow-xl backdrop-blur-xl"
           >
             <Check className="h-3.5 w-3.5 text-emerald-400" />
             <span className="font-mono text-xs text-foreground">
