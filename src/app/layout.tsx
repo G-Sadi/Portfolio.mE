@@ -26,9 +26,15 @@ const pixelifySans = Pixelify_Sans({
 });
 
 const siteUrl = portfolioData.site.url.replace(/\/$/, "");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: `${basePath}/icon.svg`,
+    shortcut: `${basePath}/icon.svg`,
+    apple: `${basePath}/icon.svg`,
+  },
   title: {
     default: `${portfolioData.site.name} | ${portfolioData.site.role}`,
     template: `%s | ${portfolioData.site.name}`,

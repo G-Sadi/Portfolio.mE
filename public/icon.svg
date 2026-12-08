@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="6" fill="#09090b" />
+
+  <!-- Subtle dark inner border -->
+  <rect
+    x="0.5"
+    y="0.5"
+    width="31"
+    height="31"
+    rx="5.5"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.12"
+  />
+
+  <!-- Chromatic Aberration Left Layer (Cyan / Blue) -->
+  <g transform="translate(-1.25, 0)" fill="#00c8ff" opacity="0.9">
+    <rect x="10" y="6" width="12" height="4" />
+    <rect x="6" y="10" width="4" height="4" />
+    <rect x="22" y="10" width="4" height="3" />
+    <rect x="10" y="14" width="12" height="4" />
+    <rect x="6" y="19" width="4" height="3" />
+    <rect x="22" y="18" width="4" height="4" />
+    <rect x="10" y="22" width="12" height="4" />
+  </g>
+
+  <!-- Chromatic Aberration Right Layer (Amber / Red) -->
+  <g transform="translate(1.25, 0)" fill="#ffaa00" opacity="0.9">
+    <rect x="10" y="6" width="12" height="4" />
+    <rect x="6" y="10" width="4" height="4" />
+    <rect x="22" y="10" width="4" height="3" />
+    <rect x="10" y="14" width="12" height="4" />
+    <rect x="6" y="19" width="4" height="3" />
+    <rect x="22" y="18" width="4" height="4" />
+    <rect x="10" y="22" width="12" height="4" />
+  </g>
+
+  <!-- Core Crisp White Pixel 'S' -->
+  <g fill="#ffffff">
+    <rect x="10" y="6" width="12" height="4" />
+    <rect x="6" y="10" width="4" height="4" />
+    <rect x="22" y="10" width="4" height="3" />
+    <rect x="10" y="14" width="12" height="4" />
+    <rect x="6" y="19" width="4" height="3" />
+    <rect x="22" y="18" width="4" height="4" />
+    <rect x="10" y="22" width="12" height="4" />
+  </g>
+</svg>
