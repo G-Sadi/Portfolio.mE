@@ -13,13 +13,24 @@ import { SkillsMatrix } from "@/components/SkillsMatrix";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <CommandPalette />
-      <Navbar />
+    <div className="min-h-screen">
+      <div className="relative mx-auto w-full max-w-[715px] px-2 md:px-0">
+        {/* Architectural Left & Right Gutter Rails matching avesh.tech */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 bottom-0 -left-2 z-0 w-2 border-r border-neutral-200 md:-left-6 md:w-6 dark:border-neutral-800 dark:opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 -right-2 bottom-0 z-0 w-2 border-l border-neutral-200 md:-right-6 md:w-6 dark:border-neutral-800 dark:opacity-60"
+        />
 
-      <div className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6">
-        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-12">
-          <main className="min-w-0">
+        <div className="relative z-10">
+          <Navbar />
+          <CommandPalette />
+          <OnThisPageRail />
+
+          <main className="min-h-screen">
             <Hero />
             <AboutBento />
             <ExperienceTimeline />
@@ -30,11 +41,9 @@ export default function HomePage() {
             <ContactSection />
           </main>
 
-          <OnThisPageRail />
+          <Footer />
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }
