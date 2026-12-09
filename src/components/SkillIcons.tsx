@@ -158,6 +158,128 @@ export function SkillBrandIcon({ name }: { name: string }) {
     );
   }
 
+  // Official React Atom Logo
+  if (key === "react" || key === "react.js") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-sky-400">
+        <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+        <g fill="none" stroke="currentColor" strokeWidth="1.3">
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+        </g>
+      </svg>
+    );
+  }
+
+  // Official TypeScript Square Badge
+  if (key === "typescript") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#3178C6" />
+        <path
+          fill="#ffffff"
+          d="M6.8 11.4h5.4v1.5h-1.8v5.7H8.6v-5.7H6.8v-1.5zm6.5 5.4c.5.3 1.2.5 1.8.5.7 0 1.1-.2 1.1-.6 0-.4-.3-.6-1.2-.9-1.3-.4-2-1-2-2.1 0-1.3 1-2.2 2.6-2.2.8 0 1.5.2 1.9.4l-.4 1.4c-.4-.2-.9-.4-1.5-.4-.6 0-.9.2-.9.6 0 .4.4.6 1.3.9 1.3.5 1.9 1.1 1.9 2.1 0 1.3-1 2.3-2.8 2.3-.8 0-1.7-.2-2.1-.5l.3-1.5z"
+        />
+      </svg>
+    );
+  }
+
+  // Official JavaScript Square Badge
+  if (key === "javascript") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#F7DF1E" />
+        <path
+          fill="#0a0a0a"
+          d="M11.6 16.4c0 1.4-.8 2.2-2.2 2.2-.9 0-1.5-.3-1.9-.9l1.2-.8c.2.4.4.6.8.6.4 0 .6-.2.6-.9v-4.9h1.5v4.7zm2.1.3c.4.6 1 .9 1.9.9.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.2-1l-.5-.2c-1.2-.5-2-1.1-2-2.3 0-1.2.9-2.1 2.3-2.1 1 0 1.7.3 2.2 1.1l-1.2.8c-.3-.4-.6-.6-1-.6s-.7.2-.7.6c0 .4.3.6 1.1.9l.5.2c1.4.6 2.1 1.2 2.1 2.4 0 1.4-1.1 2.2-2.6 2.2-1.4 0-2.4-.6-2.9-1.5l1-.7z"
+        />
+      </svg>
+    );
+  }
+
+  // Official Next.js Circle Mark
+  if (key === "next.js" || key === "nextjs") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-foreground">
+        <circle cx="12" cy="12" r="9.5" fill="currentColor" />
+        <path
+          stroke="var(--bg)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          d="M8.5 16V8.5l8 10.5M15.5 8.5v4.5"
+        />
+      </svg>
+    );
+  }
+
+  // Official FastAPI Bolt Circle
+  if (key === "fastapi") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <circle cx="12" cy="12" r="9.5" fill="#009688" />
+        <path fill="#ffffff" d="M12.7 5.5L7.5 13h4.2l-.4 5.5L16.5 11h-4.2l.4-5.5z" />
+      </svg>
+    );
+  }
+
+  // Official Tailwind CSS Waves
+  if (key.includes("tailwind")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <path
+          fill="#38BDF8"
+          d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.39 10.84 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.16 14.47 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.39 16.84 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.16 9.47 12 7 12z"
+        />
+      </svg>
+    );
+  }
+
+  // Leaflet Leaf Logo
+  if (key === "leaflet") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <path
+          fill="#199900"
+          d="M18.5 3.5C11 4 5.5 9.5 5.5 16.5c0 1.4.4 2.7 1.1 3.8 4.4-.2 8.9-2.8 11.4-7.5 1.3-2.5 1.5-5.8.5-9.3z"
+        />
+        <path stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" d="M7.5 19.5c2-4.5 5.5-8.5 9.5-11.5" />
+      </svg>
+    );
+  }
+
+  // Three.js Wireframe Triangle
+  if (key.includes("three")) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="size-4 shrink-0 text-foreground">
+        <path d="M4 19L12 4l8 15H4z" />
+        <path d="M8 19l4-7.5L16 19M10 11.5h4" />
+      </svg>
+    );
+  }
+
+  // Gemini Sparkle Star
+  if (key.includes("gemini")) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <path
+          fill="#60A5FA"
+          d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"
+        />
+      </svg>
+    );
+  }
+
+  // Express Monogram
+  if (key === "express") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-foreground">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.2" />
+        <text x="12" y="15" textAnchor="middle" fill="currentColor" fontSize="9" fontFamily="monospace" fontWeight="700">ex</text>
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"
