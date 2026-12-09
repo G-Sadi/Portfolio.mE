@@ -96,6 +96,10 @@ export interface AchievementItem {
   title: string;
   detail: string;
   date: string;
+  badge?: string;
+  issuer?: string;
+  credentialId?: string;
+  certificateUrl?: string;
 }
 
 export interface EducationItem {
@@ -387,25 +391,43 @@ export const portfolioData: PortfolioData = {
 
   achievements: [
     {
-      id: "hackcse-win",
-      title: "1st Place — National University Systems Hackathon (180+ Teams)", // [EDIT_HERE]
+      id: "sololearn-prompt-engineering",
+      title: "Prompt Engineering Certification — Sololearn",
       detail:
-        "Architected and demoed PulseTrace, a real-time distributed telemetry collector in Go + ClickHouse, in 36 hours.",
-      date: "Nov 2025",
+        "Completed Sololearn's Prompt Engineering certification covering structured prompting, context design, and practical LLM workflow engineering.",
+      date: "Dec 08, 2026",
+      badge: "Certified",
+      issuer: "Sololearn",
+      credentialId: "CC-IGLMZVXR",
+      certificateUrl: `${basePath}/certificates/sololearn-prompt-engineering.jpg`,
     },
     {
-      id: "icpc-finalist",
-      title: "Top 10% Finalist — Inter-University Programming Contest", // [EDIT_HERE]
+      id: "nasa-space-apps-2026",
+      title: "NASA Space Apps Challenge 2026 — Galactic Problem Solver",
       detail:
-        "Solved 7 algorithmic problems across graph theory, dynamic programming, and greedy scheduling under 5-hour constraints.",
-      date: "Feb 2025",
+        "Awarded Galactic Problem Solver recognition for participating with Team ASL_Spectra and building Field Shift, a 3D agricultural digital twin powered by NASA Earth Observation telemetry.",
+      date: "Nov 14–15, 2026",
+      badge: "Global Challenge",
+      issuer: "NASA Space Apps Challenge",
+      certificateUrl: `${basePath}/certificates/nasa-space-apps-2026.jpg`,
     },
     {
-      id: "deans-honors",
-      title: "Dean's Honors List — Faculty of Engineering", // [EDIT_HERE]
+      id: "icpc-2026-prelim",
+      title: "ICPC 2026 Preliminary Contest — Competitive Programming Participant",
       detail:
-        "Recognized across consecutive semesters for top-tier academic performance in core CSE subjects.",
-      date: "2024 — 2026",
+        "Competed in the International Collegiate Programming Contest (ICPC) 2026 Preliminary round, solving algorithmic problems under timed team constraints.",
+      date: "2026",
+      badge: "ICPC",
+      issuer: "ICPC",
+    },
+    {
+      id: "aethermind-brac-2026",
+      title: "AetherMind AI Hackathon — BRAC University",
+      detail:
+        "Participated in the AetherMind AI Hackathon hosted at BRAC University, prototyping and pitching applied AI engineering solutions under rapid hackathon deadlines.",
+      date: "2026",
+      badge: "Hackathon",
+      issuer: "BRAC University",
     },
   ],
 
