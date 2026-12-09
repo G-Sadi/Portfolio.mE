@@ -258,106 +258,81 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      id: "pulse-telemetry",
-      title: "PulseTrace",
-      statusLabel: "Live · Telemetry Engine",
+      id: "civic-grid",
+      title: "CivicGrid",
+      statusLabel: "Live",
+      category: "Full-Stack",
+      impactSummary:
+        "Smart city governance & infrastructure portal with RCPSP project scheduling, interactive Leaflet GIS maps, and Gemini AI copilot.",
+      techStack: ["React", "TypeScript", "FastAPI", "Python", "Leaflet"],
+      metrics: "Civic GIS OS · Live",
+      year: "2026",
+      githubUrl: "https://github.com/G-Sadi/Smart-City-Management-Project",
+      liveUrl: "https://g-sadi.github.io/Smart-City-Management-Project/",
+      caseStudy: {
+        problem:
+          "Municipal planners lacked a unified portal to schedule public infrastructure projects under resource constraints while visualizing spatial impact on city maps.",
+        architecture:
+          "Paired a React 19 + TypeScript + Leaflet GIS frontend with a FastAPI Python backend running RCPSP scheduling optimization on real CSV datasets and a Gemini AI copilot.",
+        decisions: [
+          "Implemented Resource-Constrained Project Scheduling (RCPSP) solvers to prevent overlapping municipal budget and crew bottlenecks.",
+          "Integrated OpenStreetMap/Leaflet spatial layers for live project corridor inspection and dataset filtering.",
+          "Added an AI planning copilot powered by Gemini 2.5 Flash to summarize bottlenecks and trade-offs.",
+        ],
+        outcome:
+          "Shipped a live civic-tech portal deployed on GitHub Pages for interactive municipal project planning and GIS visualization.",
+      },
+    },
+    {
+      id: "field-shift",
+      title: "Field Shift",
+      statusLabel: "Live",
       category: "AI / Systems",
       impactSummary:
-        "Sub-second distributed log and trace ingestion pipeline processing 25k events/sec with automated anomaly clustering.",
-      techStack: ["Go", "ClickHouse", "Next.js", "TypeScript", "Redis"],
-      metrics: "25k events/sec · <12ms p95",
+        "3D agricultural digital twin translating NASA Earth Observation telemetry (SMAP, MODIS, POWER) into proactive farm decisions.",
+      techStack: ["JavaScript", "Three.js", "Node.js", "Express", "Gemini AI"],
+      metrics: "3D Farm Twin · Live",
       year: "2026",
-      githubUrl: "https://github.com/G-Sadi/pulsetrace", // [EDIT_HERE]
-      liveUrl: "https://pulsetrace-demo.vercel.app", // [EDIT_HERE]
+      githubUrl: "https://github.com/G-Sadi/Field-Shift",
+      liveUrl: "https://g-sadi.github.io/ASL-Spectra-Field-Shift/",
       caseStudy: {
         problem:
-          "Student-run services lacked a low-overhead way to correlate HTTP traces with runtime anomalies without drowning in raw log noise.",
+          "Smallholder farmers struggle to interpret raw NASA satellite telemetry for soil moisture, heat stress, and irrigation timing.",
         architecture:
-          "Go ingestion collector buffering OpenTelemetry spans into Redis Streams, batch-flushing columnar partitions into ClickHouse, and streaming live aggregations to Next.js via SSE.",
+          "Built a 60fps Three.js WebGL 3D farm twin and 64-Zilla Leaflet satellite GIS layer backed by an Express/Node.js API and bilingual (EN/BN) Gemini AI Farmer Buddy.",
         decisions: [
-          "Replaced synchronous per-row inserts with 50ms micro-batched Go worker pools, cutting write amplification by 14x.",
-          "Implemented rolling z-score clustering on error signatures to group cascading failures into single incidents.",
-          "Used virtualized sparklines so rendering 10k trace spans remains locked at 60fps.",
+          "Fused NASA SMAP, MODIS, POWER, MERRA-2, and ECOSTRESS telemetry into actionable crop-stress alerts.",
+          "Rendered interactive 3D terrain and crop plots in Three.js so moisture and heat anomalies are immediately legible.",
+          "Added bilingual English/Bangla AI guidance tailored to smallholder farmers in Bangladesh.",
         ],
         outcome:
-          "Sustained 25,000 spans/sec on a 2-vCPU node with median dashboard query times under 12ms.",
+          "Built for NASA Space Apps 2026 Global Challenge with Team ASL_Spectra and deployed live on GitHub Pages.",
       },
     },
     {
-      id: "verve-collab",
-      title: "Verve Docs",
-      statusLabel: "Live · Local-First Workspace",
+      id: "meal-ledger",
+      title: "Meal Ledger",
+      statusLabel: "Live",
       category: "Full-Stack",
       impactSummary:
-        "CRDT-backed real-time markdown and technical diagram workspace with instant offline edits and zero merge conflicts.",
-      techStack: ["TypeScript", "Next.js", "Yjs", "WebSockets", "PostgreSQL"],
-      metrics: "0ms local lag · E2E synced",
-      year: "2025",
-      githubUrl: "https://github.com/G-Sadi/verve-docs", // [EDIT_HERE]
-      liveUrl: "https://verve-docs.vercel.app", // [EDIT_HERE]
+        "Real-time mess & meal matrix terminal with decimal-safe accounting, 31-day interactive table, and Firebase sync.",
+      techStack: ["Next.js", "TypeScript", "Firebase", "Tailwind CSS", "Node.js"],
+      metrics: "Mess Matrix · Live",
+      year: "2026",
+      githubUrl: "https://github.com/G-Sadi/Meal-Ledger",
+      liveUrl: "https://meal-ledger-gold.vercel.app",
       caseStudy: {
         problem:
-          "Standard cloud editors stall on unstable Wi-Fi and drop edits when multiple teammates refactor shared technical specs simultaneously.",
+          "Student mess managers relied on error-prone manual spreadsheets for daily meal counts, bazar expenses, deposits, and shared utility splits.",
         architecture:
-          "Paired IndexedDB local persistence with Yjs CRDT state vectors synchronized over a stateless WebSocket relay and compacted into PostgreSQL snapshots.",
+          "Built with Next.js App Router, strict TypeScript, TanStack Table, Recharts, and Firebase Auth + Cloud Firestore with Manager vs. Member role separation.",
         decisions: [
-          "Adopted binary delta encoding over WebSockets instead of full JSON diffs, shrinking sync payloads by 88%.",
-          "Decoupled cursor presence awareness from React state via shared mutable refs.",
-          "Triggered deterministic snapshot compaction every 200 updates to keep cold room joins under 90ms.",
+          "Engineered integer minor-unit math and Hamilton largest-remainder allocation to guarantee zero floating-point rounding drift.",
+          "Designed a 31-day sticky-column TanStack Table matrix on desktop with a mobile-first Personal Summary & Meal Checklist view.",
+          "Added CSV spreadsheet import/export, itemized bazar feeds, and 1-click Undo Toast on manager edits.",
         ],
         outcome:
-          "Used by 120+ peers for hackathon specs and lab reports with zero data loss across offline/online transitions.",
-      },
-    },
-    {
-      id: "raft-kv",
-      title: "KvRaft",
-      statusLabel: "OSS · Distributed Store",
-      category: "Open Source",
-      impactSummary:
-        "Clean-room Go implementation of the Raft consensus algorithm with WAL log compaction and deterministic partition testing.",
-      techStack: ["Go", "gRPC", "Protobuf", "Docker", "GitHub Actions"],
-      metrics: "100% partition test pass",
-      year: "2025",
-      githubUrl: "https://github.com/G-Sadi/kvraft-go", // [EDIT_HERE]
-      caseStudy: {
-        problem:
-          "Theoretical distributed consensus differs sharply from handling split-brain elections, stale term RPCs, and crash recovery in real code.",
-        architecture:
-          "Deterministic Raft state machine with separated gRPC transport, WAL persistence, and automated fault-injection harnesses simulating asymmetric partitions.",
-        decisions: [
-          "Isolated election and heartbeat timers behind a testable clock interface so CI runs deterministic failure scenarios in seconds.",
-          "Implemented linearizable reads via ReadIndex heartbeats rather than full log appends, doubling read throughput.",
-          "Added snapshot installation RPCs to cap WAL disk growth under continuous write load.",
-        ],
-        outcome:
-          "Used as a reference distributed systems study implementation with automated CI chaos verification.",
-      },
-    },
-    {
-      id: "chronos-planner",
-      title: "Chronos",
-      statusLabel: "Live · Graph Planner",
-      category: "Full-Stack",
-      impactSummary:
-        "Constraint-solving academic prerequisite planner using topological DAG traversal and conflict-free timetable synthesis.",
-      techStack: ["Next.js", "Python", "FastAPI", "Tailwind CSS", "PostgreSQL"],
-      metrics: "1,400+ schedules · <40ms",
-      year: "2024",
-      githubUrl: "https://github.com/G-Sadi/chronos-planner", // [EDIT_HERE]
-      liveUrl: "https://chronos-planner.vercel.app", // [EDIT_HERE]
-      caseStudy: {
-        problem:
-          "Students cross-referencing PDF course catalogs routinely hit hidden prerequisite cycles or lab schedule collisions during registration.",
-        architecture:
-          "Modeled department prerequisites as a weighted DAG in FastAPI with backtracking constraint pruning exposed to an interactive React matrix.",
-        decisions: [
-          "Pre-computed transitive prerequisite closures at ingest time so degree-audit checks run in O(1) lookup.",
-          "Ranked valid schedules via tunable preference heuristics (minimal campus gaps, time-of-day bias).",
-          "Built keyboard-navigable schedule comparisons for side-by-side timetable diffing.",
-        ],
-        outcome:
-          "Reduced semester course-planning time from hours to under two minutes during registration week.",
+          "Deployed live on Vercel at meal-ledger-gold.vercel.app, replacing manual monthly mess sheets with real-time financial transparency.",
       },
     },
   ],
