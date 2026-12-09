@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   portfolioData,
   type ProjectCategory,
@@ -10,14 +10,15 @@ import {
 } from "@/data/portfolio";
 import { GithubIcon } from "./BrandIcons";
 import { ProjectModal } from "./ProjectModal";
+import { ProjectPreview } from "./ProjectPreview";
 import { SectionHeader, StripedBand } from "./SectionDivider";
+import { SkillBrandIcon } from "./SkillIcons";
 import { SpotlightCard } from "./SpotlightCard";
 
 const CATEGORIES: ProjectCategory[] = [
   "All",
   "Full-Stack",
   "AI / Systems",
-  "Open Source",
 ];
 
 export function ProjectsSection() {
@@ -115,7 +116,11 @@ export function ProjectsSection() {
         })}
       </div>
 
-      <motion.div layout className="space-y-4 px-5 py-6">
+      {/* Responsive 2-Column Project Cards matching reference */}
+      <motion.div
+        layout
+        className="grid grid-cols-1 gap-4 px-5 py-6 md:grid-cols-2"
+      >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, idx) => (
             <motion.div
@@ -126,94 +131,94 @@ export function ProjectsSection() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{
                 duration: 0.3,
-                delay: idx * 0.04,
+                delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
               <SpotlightCard
                 data-cursor="project"
                 onClick={() => setActiveProject(project)}
-                className="rounded-xl p-5"
+                className="flex h-full flex-col rounded-xl p-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+                <div className="flex h-full flex-col">
+                  {/* Top Miniature UI Preview */}
+                  <ProjectPreview projectId={project.id} />
+
+                  {/* Title + Live Dot */}
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <h3 className="text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent-cyan sm:text-[17px]">
+                      {project.title}
+                    </h3>
+
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                       <span
                         aria-hidden="true"
-                        className={[
-                          "h-1.5 w-1.5 rounded-full",
-                          project.liveUrl ? "bg-emerald-400" : "bg-accent",
-                        ].join(" ")}
+                        className="size-1.5 rounded-full bg-emerald-500"
                       />
                       {project.statusLabel}
                     </span>
-                    <span className="font-mono text-[11px] text-muted">
-                      {project.year}
-                    </span>
                   </div>
 
-                  <span className="font-mono text-[11px] text-accent-cyan">
+                  {/* Accent Subtitle */}
+                  <p className="mt-0.5 font-mono text-xs font-medium text-accent-cyan">
                     {project.metrics}
-                  </span>
-                </div>
+                  </p>
 
-                <h3 className="mt-3 text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-accent-cyan">
-                  {project.title}
-                </h3>
+                  {/* Summary */}
+                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted sm:text-[13px]">
+                    {project.impactSummary}
+                  </p>
 
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {project.impactSummary}
-                </p>
+                  {/* Tech Stack Pills with Brand Icons */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface-elevated/80 px-2 py-1 text-[11px] font-medium text-foreground"
+                      >
+                        <SkillBrandIcon name={tech} />
+                        <span>{tech}</span>
+                      </span>
+                    ))}
+                  </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-border-subtle bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3">
-                  <div className="flex items-center gap-4">
+                  {/* Bottom 3-Button Action Bar */}
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-foreground"
+                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-accent-cyan px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-950 transition-opacity hover:opacity-90"
                       >
                         <span>Live Demo</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="size-3.5" />
                       </a>
                     )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveProject(project);
+                      }}
+                      className="inline-flex flex-1 items-center justify-center rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan"
+                    >
+                      Case Study
+                    </button>
 
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-border-strong hover:bg-surface"
                     >
-                      <GithubIcon className="h-3.5 w-3.5" />
                       <span>GitHub</span>
+                      <GithubIcon className="size-3.5" />
                     </a>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveProject(project);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan"
-                  >
-                    <BookOpen className="h-3 w-3" />
-                    <span>Case Study</span>
-                  </button>
                 </div>
               </SpotlightCard>
             </motion.div>
