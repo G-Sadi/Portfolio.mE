@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Mail, MoveRight, Send } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { InteractiveDotField } from "./InteractiveDotField";
 import { SectionHeader, StripedBand } from "./SectionDivider";
 
 interface FormState {
@@ -140,66 +141,62 @@ export function ContactSection() {
     <section id="reach" className="scroll-mt-16">
       <div id="contact" className="scroll-mt-16" />
       <StripedBand />
-      <SectionHeader id="reach" title={contact.reachTitle} />
+      <SectionHeader id="reach" title={contact.scrolledTooFarTitle} />
 
-      <div className="space-y-6 px-5 py-8">
-        {/* Scrolled Too Far CTA block matching avesh.tech */}
+      {/* Interactive Dot-Grid Field matching avesh.tech Scrolled Too Far */}
+      <div className="relative overflow-hidden border-b border-border-subtle">
+        <InteractiveDotField />
+
+        <div className="relative z-10 flex flex-col items-center justify-center gap-5 px-6 py-16 text-center sm:px-10 sm:py-20">
+          <p className="max-w-md text-sm leading-relaxed text-foreground sm:text-base">
+            {contact.scrolledTooFarSubtitle}
+          </p>
+
+          <button
+            type="button"
+            onClick={focusContactForm}
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-canvas shadow-sm transition-transform hover:-translate-y-0.5 hover:opacity-95"
+          >
+            <span>Get In Touch</span>
+            <MoveRight className="size-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Direct Email + Validated Contact Form */}
+      <div className="px-5 py-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center justify-center gap-4 rounded-xl border border-border-subtle bg-surface px-6 py-10 text-center"
-        >
-          <p className="font-mono text-xs tracking-wider text-muted uppercase">
-            {contact.scrolledTooFarTitle}
-          </p>
-          <p className="max-w-md text-base text-foreground sm:text-lg">
-            {contact.scrolledTooFarSubtitle}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={focusContactForm}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
-            >
-              <span>Get In Touch</span>
-              <MoveRight className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border-strong bg-surface-elevated px-3.5 font-mono text-xs text-foreground transition-colors hover:border-accent-cyan/60"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-3.5 text-emerald-400" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3.5" />
-                  <span>Copy Email</span>
-                </>
-              )}
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Direct Email + Validated Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-xl border border-border-subtle bg-surface p-5 sm:p-6"
         >
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-4">
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
-              <Mail className="size-3.5 text-accent-cyan" />
-              <span>{site.email}</span>
-            </span>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
+                <Mail className="size-3.5 text-accent-cyan" />
+                <span>{site.email}</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-accent-cyan/60"
+              >
+                {copied ? (
+                  <>
+                    <Check className="size-3 text-emerald-400" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-3" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+
             <span className="font-mono text-[11px] text-emerald-500 dark:text-emerald-400">
               {contact.responseSla}
             </span>
