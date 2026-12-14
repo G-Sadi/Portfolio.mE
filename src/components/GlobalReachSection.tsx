@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { WORLD_COUNTRY_PATHS } from "@/data/worldMapPaths";
+import {
+  checkOwnerMode,
+  fetchGlobalReachSnapshot,
+  startEngagedVisitorTracker,
+  type LiveGlobalReachSnapshot,
+} from "@/lib/visitorTracker";
 import { SectionHeader, StripedBand } from "./SectionDivider";
 
 interface HoveredCountry {
@@ -12,8 +18,35 @@ interface HoveredCountry {
 }
 
 export function GlobalReachSection() {
-  const { totalVisitors, visitorsByCountry } = portfolioData.globalReach;
+  const [snapshot, setSnapshot] = useState<LiveGlobalReachSnapshot>(
+    portfolioData.globalReach
+  );
+  const [ownerReason, setOwnerReason] = useState<"localhost" | "owner-flag" | null>(
+    null
+  );
   const [hovered, setHovered] = useState<HoveredCountry | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const { isOwner, reason } = checkOwnerMode();
+
+    void fetchGlobalReachSnapshot().then((data) => {
+      if (!active) return;
+      setSnapshot(data);
+      if (isOwner) setOwnerReason(reason);
+    });
+
+    const stopTracking = startEngagedVisitorTracker((updated) => {
+      if (active) setSnapshot(updated);
+    });
+
+    return () => {
+      active = false;
+      stopTracking();
+    };
+  }, []);
+
+  const { totalVisitors, visitorsByCountry } = snapshot;
 
   return (
     <section id="global-reach" className="scroll-mt-16">
@@ -22,7 +55,15 @@ export function GlobalReachSection() {
         id="global-reach"
         title="Global reach"
         rightSlot={
-          <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider uppercase">
+          <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-wider uppercase">
+            {ownerReason && (
+              <span
+                title="Your browser is excluded from visitor counts (use ?owner=0 to test counting)"
+                className="hidden rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2 py-0.5 text-[10px] font-medium text-accent-cyan sm:inline-flex"
+              >
+                Owner · Excluded
+              </span>
+            )}
             <span className="text-muted">Total Visitors</span>
             <span className="font-semibold text-foreground tabular-nums">
               {totalVisitors}
@@ -43,7 +84,7 @@ export function GlobalReachSection() {
           <svg
             viewBox="0 0 800 420"
             role="img"
-            aria-label="Global reach visitor map"
+            aria-label="Global reach live visitor map"
             className="h-auto w-full select-none"
             onMouseLeave={() => setHovered(null)}
           >

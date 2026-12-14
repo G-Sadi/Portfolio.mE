@@ -494,25 +494,8 @@ export const portfolioData: PortfolioData = {
   },
 
   globalReach: {
-    totalVisitors: 357,
-    visitorsByCountry: {
-      "Bangladesh": 118,
-      "United States of America": 64,
-      "India": 38,
-      "Canada": 22,
-      "United Kingdom": 19,
-      "Germany": 16,
-      "China": 14,
-      "Japan": 12,
-      "Brazil": 11,
-      "France": 9,
-      "Netherlands": 8,
-      "Sweden": 7,
-      "Turkey": 6,
-      "Indonesia": 6,
-      "Nigeria": 4,
-      "Colombia": 3,
-    },
+    totalVisitors: 0,
+    visitorsByCountry: {},
   },
 
   achievements: [
