@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { FileText, Menu, Moon, Sun, X } from "lucide-react";
@@ -47,11 +48,11 @@ export function Navbar() {
           data-affix={scrolled ? "true" : "false"}
           className="relative m-auto mt-1 flex w-full items-center justify-between gap-2 px-4 py-1.5 transition-shadow duration-300 before:absolute before:top-0 before:left-1/2 before:z-[1] before:h-px before:w-screen before:-translate-x-1/2 before:bg-border-subtle before:content-[''] after:absolute after:bottom-0 after:left-1/2 after:z-[1] after:h-px after:w-screen after:-translate-x-1/2 after:bg-border-subtle after:content-[''] data-[affix=true]:shadow-[0_0_16px_0_rgba(0,0,0,0.08)] dark:data-[affix=true]:shadow-[0_0_16px_0_rgba(0,0,0,0.9)]"
         >
-          <a href="#top" aria-label="Home" className="group inline-flex items-center gap-2">
+          <Link href="/#top" aria-label="Home" className="group inline-flex items-center gap-2">
             <h2 className="font-pixel text-2xl tracking-wide text-foreground uppercase transition-colors group-hover:text-accent-cyan">
               {portfolioData.site.brandWordmark}
             </h2>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-4">
             <nav
@@ -59,13 +60,13 @@ export function Navbar() {
               className="hidden items-center gap-3.5 md:flex"
             >
               {portfolioData.topNavLinks.map((item) => (
-                <a
+                <Link
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={`/#${item.id}`}
                   className="text-[15px] font-light text-foreground/90 underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
               <a
                 href={portfolioData.site.resumeUrl}

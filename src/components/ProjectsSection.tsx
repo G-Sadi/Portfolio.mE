@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -197,23 +198,25 @@ export function ProjectsSection() {
                       </a>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveProject(project);
-                      }}
-                      className="inline-flex flex-1 items-center justify-center rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan"
+                    <Link
+                      href={`/case-studies/${project.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className={[
+                        "inline-flex flex-1 items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
+                        project.liveUrl
+                          ? "border border-border-strong bg-surface-elevated text-foreground hover:border-accent-cyan/60 hover:text-accent-cyan"
+                          : "bg-accent-cyan font-semibold text-zinc-950 hover:opacity-90",
+                      ].join(" ")}
                     >
                       Case Study
-                    </button>
+                    </Link>
 
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-border-strong hover:bg-surface"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:border-accent-cyan/50 hover:bg-surface"
                     >
                       <span>GitHub</span>
                       <GithubIcon className="size-3.5" />
