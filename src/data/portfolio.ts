@@ -97,6 +97,11 @@ export interface ContributionsData {
   streakDays: number;
 }
 
+export interface GlobalReachData {
+  totalVisitors: number;
+  visitorsByCountry: Record<string, number>;
+}
+
 export interface AchievementItem {
   id: string;
   title: string;
@@ -138,6 +143,7 @@ export interface PortfolioData {
   projects: ProjectItem[];
   skills: SkillGroup[];
   contributions: ContributionsData;
+  globalReach: GlobalReachData;
   achievements: AchievementItem[];
   education: EducationItem[];
   contact: ContactData;
@@ -197,6 +203,7 @@ export const portfolioData: PortfolioData = {
     { id: "contributions", label: "Contributions" },
     { id: "achievements", label: "Achievements" },
     { id: "education", label: "Education" },
+    { id: "global-reach", label: "Global reach" },
     { id: "reach", label: "Reach" },
   ],
 
@@ -484,6 +491,28 @@ export const portfolioData: PortfolioData = {
   contributions: {
     totalLastYear: 1248, // [EDIT_HERE]
     streakDays: 42, // [EDIT_HERE]
+  },
+
+  globalReach: {
+    totalVisitors: 357,
+    visitorsByCountry: {
+      "Bangladesh": 118,
+      "United States of America": 64,
+      "India": 38,
+      "Canada": 22,
+      "United Kingdom": 19,
+      "Germany": 16,
+      "China": 14,
+      "Japan": 12,
+      "Brazil": 11,
+      "France": 9,
+      "Netherlands": 8,
+      "Sweden": 7,
+      "Turkey": 6,
+      "Indonesia": 6,
+      "Nigeria": 4,
+      "Colombia": 3,
+    },
   },
 
   achievements: [

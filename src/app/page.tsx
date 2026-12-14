@@ -5,6 +5,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { ContributionsSection } from "@/components/ContributionsSection";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Footer } from "@/components/Footer";
+import { GlobalReachSection } from "@/components/GlobalReachSection";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { OnThisPageRail } from "@/components/OnThisPageRail";
@@ -38,6 +39,7 @@ export default function HomePage() {
             <SkillsMatrix />
             <ContributionsSection />
             <AchievementsEducation />
+            <GlobalReachSection />
             <ContactSection />
           </main>
 
