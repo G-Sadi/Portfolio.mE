@@ -55,9 +55,15 @@ export interface ExperienceItem {
 }
 
 export interface ProjectCaseStudy {
+  role?: string;
+  scope?: string;
+  shortVersion?: string;
   problem: string;
   architecture: string;
+  architectureSteps?: Array<{ label: string; detail: string }>;
   decisions: string[];
+  tradeoffs?: string[];
+  verification?: string[];
   outcome: string;
 }
 
@@ -262,29 +268,47 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      id: "civic-grid",
-      title: "CivicGrid",
+      id: "meal-ledger",
+      title: "Meal Ledger",
       statusLabel: "Live",
       category: "Full-Stack",
       impactSummary:
-        "Smart city governance & infrastructure portal with RCPSP project scheduling, interactive Leaflet GIS maps, and Gemini AI copilot.",
-      techStack: ["React", "TypeScript", "FastAPI", "Python", "Leaflet"],
-      metrics: "Civic GIS OS · Live",
+        "Real-time mess & meal matrix terminal with decimal-safe accounting, 31-day interactive table, and Firebase sync.",
+      techStack: ["Next.js", "TypeScript", "Firebase", "Tailwind CSS", "Node.js"],
+      metrics: "Mess Matrix · Live",
       year: "2026",
-      githubUrl: "https://github.com/G-Sadi/Smart-City-Management-Project",
-      liveUrl: "https://g-sadi.github.io/Smart-City-Management-Project/",
+      githubUrl: "https://github.com/G-Sadi/Meal-Ledger",
+      liveUrl: "https://meal-ledger-gold.vercel.app",
       caseStudy: {
+        role: "Full-Stack Design & Implementation",
+        scope: "31-day meal matrix, integer minor-unit ledger, Firebase Auth/Firestore, CSV import/export",
+        shortVersion:
+          "Shared mess accounting breaks when floating-point rounding and ad-hoc spreadsheets drift. Meal Ledger models every meal count, bazar purchase, and utility split in integer minor units with deterministic Hamilton remainder allocation and real-time Firestore sync.",
         problem:
-          "Municipal planners lacked a unified portal to schedule public infrastructure projects under resource constraints while visualizing spatial impact on city maps.",
+          "Student mess managers relied on error-prone manual spreadsheets for daily meal counts, bazar expenses, deposits, and shared utility splits.",
         architecture:
-          "Paired a React 19 + TypeScript + Leaflet GIS frontend with a FastAPI Python backend running RCPSP scheduling optimization on real CSV datasets and a Gemini AI copilot.",
+          "Built with Next.js App Router, strict TypeScript, TanStack Table, Recharts, and Firebase Auth + Cloud Firestore with Manager vs. Member role separation.",
+        architectureSteps: [
+          { label: "Client Terminal", detail: "Next.js App Router + TanStack 31-day sticky matrix" },
+          { label: "Decimal-Safe Math", detail: "Integer minor-unit ledger + Hamilton remainder allocation" },
+          { label: "Realtime Sync", detail: "Cloud Firestore listeners with Manager/Member role guards" },
+          { label: "Audit & Export", detail: "Itemized bazar feed, CSV import/export, 1-click Undo Toast" },
+        ],
         decisions: [
-          "Implemented Resource-Constrained Project Scheduling (RCPSP) solvers to prevent overlapping municipal budget and crew bottlenecks.",
-          "Integrated OpenStreetMap/Leaflet spatial layers for live project corridor inspection and dataset filtering.",
-          "Added an AI planning copilot powered by Gemini 2.5 Flash to summarize bottlenecks and trade-offs.",
+          "Engineered integer minor-unit math and Hamilton largest-remainder allocation to guarantee zero floating-point rounding drift.",
+          "Designed a 31-day sticky-column TanStack Table matrix on desktop with a mobile-first Personal Summary & Meal Checklist view.",
+          "Added CSV spreadsheet import/export, itemized bazar feeds, and 1-click Undo Toast on manager edits.",
+        ],
+        tradeoffs: [
+          "Kept per-month documents compact in Firestore for sub-100ms listener hydration instead of normalizing every cell into separate subcollections.",
+          "Prioritized instant optimistic UI with Undo Toast over multi-step confirmation modals for high-frequency daily meal entry.",
+        ],
+        verification: [
+          "Verified zero-cent rounding invariants across uneven member splits and mid-month rate changes.",
+          "Tested Manager vs. Member role boundaries and offline-to-online Firestore reconciliation.",
         ],
         outcome:
-          "Shipped a live civic-tech portal deployed on GitHub Pages for interactive municipal project planning and GIS visualization.",
+          "Deployed live on Vercel at meal-ledger-gold.vercel.app, replacing manual monthly mess sheets with real-time financial transparency.",
       },
     },
     {
@@ -300,43 +324,116 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/G-Sadi/Field-Shift",
       liveUrl: "https://g-sadi.github.io/ASL-Spectra-Field-Shift/",
       caseStudy: {
+        role: "Systems & Frontend Architecture",
+        scope: "60fps WebGL 3D terrain, 64-Zilla GIS explorer, NASA EO ingestion, EN/BN AI Farmer Buddy",
+        shortVersion:
+          "Raw satellite datasets are illegible to smallholder farmers. Field Shift fuses NASA SMAP, MODIS, POWER, MERRA-2, and ECOSTRESS telemetry into a 60fps Three.js 3D farm twin paired with a bilingual English/Bangla Gemini AI advisor.",
         problem:
           "Smallholder farmers struggle to interpret raw NASA satellite telemetry for soil moisture, heat stress, and irrigation timing.",
         architecture:
           "Built a 60fps Three.js WebGL 3D farm twin and 64-Zilla Leaflet satellite GIS layer backed by an Express/Node.js API and bilingual (EN/BN) Gemini AI Farmer Buddy.",
+        architectureSteps: [
+          { label: "NASA EO Telemetry", detail: "SMAP soil moisture, MODIS NDVI, POWER weather & ECOSTRESS" },
+          { label: "Express API", detail: "Normalizes district telemetry & computes crop-stress indices" },
+          { label: "Three.js 3D Twin", detail: "Interactive 60fps WebGL plot terrain & moisture heatmap" },
+          { label: "Bilingual Copilot", detail: "Gemini AI Farmer Buddy delivering EN / বাংলা guidance" },
+        ],
         decisions: [
           "Fused NASA SMAP, MODIS, POWER, MERRA-2, and ECOSTRESS telemetry into actionable crop-stress alerts.",
           "Rendered interactive 3D terrain and crop plots in Three.js so moisture and heat anomalies are immediately legible.",
           "Added bilingual English/Bangla AI guidance tailored to smallholder farmers in Bangladesh.",
+        ],
+        tradeoffs: [
+          "Pre-aggregated district-level NASA baselines for instant client rendering while keeping live API hooks for dynamic queries.",
+        ],
+        verification: [
+          "Validated 64-Zilla spatial mapping and 60fps WebGL frame pacing across desktop and mobile viewports.",
         ],
         outcome:
           "Built for NASA Space Apps 2026 Global Challenge with Team ASL_Spectra and deployed live on GitHub Pages.",
       },
     },
     {
-      id: "meal-ledger",
-      title: "Meal Ledger",
+      id: "civic-grid",
+      title: "CivicGrid",
       statusLabel: "Live",
       category: "Full-Stack",
       impactSummary:
-        "Real-time mess & meal matrix terminal with decimal-safe accounting, 31-day interactive table, and Firebase sync.",
-      techStack: ["Next.js", "TypeScript", "Firebase", "Tailwind CSS", "Node.js"],
-      metrics: "Mess Matrix · Live",
+        "Smart city governance & infrastructure portal with RCPSP project scheduling, interactive Leaflet GIS maps, and Gemini AI copilot.",
+      techStack: ["React", "TypeScript", "FastAPI", "Python", "Leaflet"],
+      metrics: "Civic GIS OS · Live",
       year: "2026",
-      githubUrl: "https://github.com/G-Sadi/Meal-Ledger",
-      liveUrl: "https://meal-ledger-gold.vercel.app",
+      githubUrl: "https://github.com/G-Sadi/Smart-City-Management-Project",
+      liveUrl: "https://g-sadi.github.io/Smart-City-Management-Project/",
       caseStudy: {
+        role: "Full-Stack & Optimization Engineering",
+        scope: "RCPSP solver, Leaflet GIS corridor map, FastAPI backend, Gemini 2.5 Flash copilot",
+        shortVersion:
+          "Urban infrastructure projects collide when crews, budgets, and road corridors are scheduled in silos. CivicGrid pairs a FastAPI Resource-Constrained Project Scheduling (RCPSP) solver with an interactive Leaflet GIS portal and Gemini AI planning copilot.",
         problem:
-          "Student mess managers relied on error-prone manual spreadsheets for daily meal counts, bazar expenses, deposits, and shared utility splits.",
+          "Municipal planners lacked a unified portal to schedule public infrastructure projects under resource constraints while visualizing spatial impact on city maps.",
         architecture:
-          "Built with Next.js App Router, strict TypeScript, TanStack Table, Recharts, and Firebase Auth + Cloud Firestore with Manager vs. Member role separation.",
+          "Paired a React 19 + TypeScript + Leaflet GIS frontend with a FastAPI Python backend running RCPSP scheduling optimization on real CSV datasets and a Gemini AI copilot.",
+        architectureSteps: [
+          { label: "Civic Datasets", detail: "CSV infrastructure tasks, crew capacities & budget windows" },
+          { label: "FastAPI RCPSP", detail: "Resource-constrained scheduler resolving dependency conflicts" },
+          { label: "Leaflet GIS Layer", detail: "Interactive city corridor map & spatial impact overlays" },
+          { label: "Gemini Copilot", detail: "Natural-language bottleneck & trade-off summaries" },
+        ],
         decisions: [
-          "Engineered integer minor-unit math and Hamilton largest-remainder allocation to guarantee zero floating-point rounding drift.",
-          "Designed a 31-day sticky-column TanStack Table matrix on desktop with a mobile-first Personal Summary & Meal Checklist view.",
-          "Added CSV spreadsheet import/export, itemized bazar feeds, and 1-click Undo Toast on manager edits.",
+          "Implemented Resource-Constrained Project Scheduling (RCPSP) solvers to prevent overlapping municipal budget and crew bottlenecks.",
+          "Integrated OpenStreetMap/Leaflet spatial layers for live project corridor inspection and dataset filtering.",
+          "Added an AI planning copilot powered by Gemini 2.5 Flash to summarize bottlenecks and trade-offs.",
+        ],
+        tradeoffs: [
+          "Used deterministic heuristic RCPSP priority rules for sub-second interactive re-scheduling instead of slow exact MILP solvers.",
+        ],
+        verification: [
+          "Tested schedule feasibility against overlapping resource pools and verified GIS corridor filtering.",
         ],
         outcome:
-          "Deployed live on Vercel at meal-ledger-gold.vercel.app, replacing manual monthly mess sheets with real-time financial transparency.",
+          "Shipped a live civic-tech portal deployed on GitHub Pages for interactive municipal project planning and GIS visualization.",
+      },
+    },
+    {
+      id: "night-watch",
+      title: "Night Watch",
+      statusLabel: "API",
+      category: "AI / Systems",
+      impactSummary:
+        "Low-latency real-time banking fraud rule engine handling out-of-order event streams, integer-only ledger math, and isolated LLM rule ASTs.",
+      techStack: ["Python", "FastAPI", "Uvicorn", "Gemini AI", "Docker", "Pytest"],
+      metrics: "Fraud Rule Engine · API",
+      year: "2026",
+      githubUrl: "https://github.com/G-Sadi/Spectra-Night-Watcher",
+      caseStudy: {
+        role: "Backend Systems & Rule Engine Design",
+        scope: "POST /decide pipeline, out-of-order sequencer, SHA-256 idempotency, typed JSON AST compiler",
+        shortVersion:
+          "Real-time fraud engines fail when events arrive out of order or floating-point rounding corrupts ledger reserves. Night Watch is a single-process FastAPI decision service with per-session asyncio locks, integer-only accounting, and LLM-isolated AST fraud rules.",
+        problem:
+          "Banking fraud pipelines must enforce dynamic natural-language compliance rules over concurrent, out-of-order transaction streams without leaking customer PII to LLMs or suffering floating-point drift.",
+        architecture:
+          "Single-process Python 3.11 + FastAPI + Uvicorn service maintaining isolated per-session_id state behind asyncio.Lock, a 7-step synchronous decision pipeline, and SHA-256 cached Gemini AST rule compilation.",
+        architectureSteps: [
+          { label: "POST /decide", detail: "Raw-bytes JSON parser with strict int-only boundary validation" },
+          { label: "Session Sequencer", detail: "Per-session asyncio.Lock, gap timer & SHA-256 idempotency" },
+          { label: "7-Step Pipeline", detail: "Synchronous ledger credit/debit, reserves & hold evaluation" },
+          { label: "LLM AST Isolation", detail: "Gemini compiles rules to typed JSON ASTs; zero PII sent" },
+        ],
+        decisions: [
+          "Enforced strict Python integer-only ledger math at the API boundary, rejecting booleans and floats to eliminate rounding drift.",
+          "Isolated LLM usage strictly to SESSION_START and RULES_UPDATE rule compilation into typed JSON ASTs cached by SHA-256.",
+          "Implemented per-session event sequencing with gap timers and SHA-256 idempotency keys for deterministic out-of-order stream handling.",
+        ],
+        tradeoffs: [
+          "Chose in-memory per-session SessionState with zero database overhead for predictable sub-millisecond decision latency.",
+        ],
+        verification: [
+          "Verified 15-type schema validation, concurrent session isolation, and deterministic replay across Pytest fixture suites.",
+        ],
+        outcome:
+          "Engineered a containerized FastAPI fraud decision engine with strict PII isolation and deterministic out-of-order event enforcement.",
       },
     },
   ],

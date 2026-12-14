@@ -280,6 +280,30 @@ export function SkillBrandIcon({ name }: { name: string }) {
     );
   }
 
+  // Docker Whale Mark
+  if (key === "docker") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <path
+          fill="#2496ED"
+          d="M13 7h2v2h-2V7zm-3 0h2v2h-2V7zm-3 0h2v2H7V7zm3-3h2v2h-2V4zm3 0h2v2h-2V4zM4 10h13.5c.9 0 1.7-.4 2.3-1 .3.7.4 1.6.1 2.4-.5 1.7-1.6 3.2-3.2 4.3-2.1 1.4-4.7 2.1-7.4 2.1-4.1 0-7.2-2-8-5.4C1.1 11.4 2.3 10 4 10z"
+        />
+      </svg>
+    );
+  }
+
+  // Pytest / Uvicorn ASGI Mark
+  if (key === "pytest" || key === "uvicorn") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0">
+        <rect x="4" y="4" width="3.2" height="16" rx="1" fill="#0A9EDC" />
+        <rect x="8.8" y="6" width="3.2" height="12" rx="1" fill="#22D3EE" />
+        <rect x="13.6" y="8" width="3.2" height="8" rx="1" fill="#10B981" />
+        <rect x="18.4" y="10" width="2.4" height="4" rx="1" fill="#F59E0B" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"
