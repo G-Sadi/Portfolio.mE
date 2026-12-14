@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, X } from "lucide-react";
+import { ArrowUpRight, Award, X } from "lucide-react";
 import { portfolioData, type AchievementItem } from "@/data/portfolio";
 import { SectionHeader, StripedBand } from "./SectionDivider";
 
@@ -68,14 +68,25 @@ export function AchievementsEducation() {
                 {(item.credentialId || item.certificateUrl) && (
                   <div className="mt-2.5 flex flex-wrap items-center gap-3">
                     {item.certificateUrl && (
-                      <button
-                        type="button"
-                        onClick={() => setActiveCertificate(item)}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-foreground transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan"
-                      >
-                        <Award className="size-3.5 text-accent-cyan" />
-                        <span>View Certificate</span>
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setActiveCertificate(item)}
+                          className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-foreground transition-colors hover:border-accent-cyan/60 hover:text-accent-cyan"
+                        >
+                          <Award className="size-3.5 text-accent-cyan" />
+                          <span>View Certificate</span>
+                        </button>
+                        <a
+                          href={item.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-accent-cyan underline-offset-4 transition-opacity hover:underline"
+                        >
+                          <span>View Live Certificate</span>
+                          <ArrowUpRight className="size-3" />
+                        </a>
+                      </>
                     )}
 
                     {item.credentialId && (
