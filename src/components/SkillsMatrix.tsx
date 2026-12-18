@@ -41,7 +41,7 @@ export function SkillsMatrix() {
               {group.items.map((skill) => (
                 <span
                   key={skill.name}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium whitespace-nowrap text-foreground shadow-xs transition-colors hover:border-border-strong hover:bg-surface-elevated"
                 >
                   <SkillBrandIcon name={skill.name} />
                   <span>{skill.name}</span>
