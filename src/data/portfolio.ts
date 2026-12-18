@@ -223,53 +223,39 @@ export const portfolioData: PortfolioData = {
 
   experience: [
     {
-      id: "swe-intern",
-      role: "Software Engineering Intern", // [EDIT_HERE]
-      company: "[EDIT_HERE] Acme Cloud Systems",
-      employmentType: "Internship, Remote",
-      period: "May 2026 — Aug 2026", // [EDIT_HERE]
-      duration: "4 months",
-      location: "Remote",
+      id: "hackathons-2026",
+      role: "5× Hackathons — Full-Stack, AI & Systems Builder",
+      company: "National & Global Hackathons",
+      employmentType: "5 Hackathons Participated",
+      period: "Oct 2026 — Dec 2026",
+      duration: "5 Events",
+      location: "Dhaka & Global",
       summary:
-        "Delivered production full-stack features end to end: API design, PostgreSQL schema optimization, frontend dashboards, and automated testing.",
+        "Designed, engineered, and shipped production-grade prototypes across 5 competitive hackathons spanning real-time fraud APIs, civic GIS scheduling, NASA Earth Observation 3D twins, and applied FinTech AI.",
       expandedDetails: [
-        "Reduced p95 API latency by 42% by adding composite database indexes, cursor pagination, and response caching.",
-        "Optimized heavy dashboard endpoints under k6 load testing to eliminate traffic-spike bottlenecks.",
-        "Shipped automated CI checks catching schema and contract regressions before production deployment.",
+        "Dec 2026 · Night Watch — Real-Time Fraud Engine Hackathon: Built a single-process FastAPI fraud decision service with integer-only ledger math, SHA-256 idempotency, and LLM-isolated typed JSON AST rules.",
+        "Nov 2026 · Code Samurai 2026 — Smart City Hackathon: Engineered CivicGrid, combining Resource-Constrained Project Scheduling (RCPSP), Leaflet GIS corridors, and a Gemini AI planning copilot.",
+        "Nov 14–15, 2026 · NASA Space Apps Challenge 2026 (Galactic Problem Solver): Built Field Shift with Team ASL_Spectra, a 60fps Three.js 3D agricultural digital twin fusing NASA SMAP, MODIS, and POWER telemetry.",
+        "2026 · AetherMind AI Hackathon — BRAC University: Prototyped and pitched applied AI engineering solutions under rapid hackathon deadlines.",
+        "Oct – Nov 2026 · FinBridge AI — FinTech Innovation Challenge: Built an AI-powered study-abroad financial advisory and analytics platform with React, TypeScript, Flask, and Google Gemini.",
       ],
-      techStack: ["TypeScript", "React.js", "Next.js", "Node.js", "PostgreSQL"],
+      techStack: ["TypeScript", "Next.js", "React", "Python", "FastAPI", "Three.js", "Gemini AI"],
     },
     {
-      id: "tech-lead",
-      role: "Technical Lead — CSE Computing Society", // [EDIT_HERE]
-      company: "[EDIT_HERE] University Developer Club",
-      employmentType: "Leadership, Campus",
-      period: "Sep 2024 — Present", // [EDIT_HERE]
-      duration: "15 months",
-      location: "Campus",
+      id: "icpc-2026-preli",
+      role: "ICPC 2026 Preliminary Contest — Competitive Programmer",
+      company: "International Collegiate Programming Contest (ICPC)",
+      employmentType: "Algorithmic Competition",
+      period: "2026",
+      duration: "Preliminary Round",
+      location: "Bangladesh",
       summary:
-        "Mentored undergraduate developers on full-stack architecture, Git workflows, code reviews, and competitive programming.",
+        "Competed in the ICPC 2026 Preliminary Contest representing Mymensingh Engineering College, solving algorithmic and data-structure problems under strict timed team constraints.",
       expandedDetails: [
-        "Led weekly hands-on TypeScript, React, and systems architecture workshops for 80+ CSE students.",
-        "Built and maintained open-source starter templates and automated grading workflows.",
+        "Collaborated under 5-hour contest pressure on graph traversal, dynamic programming, greedy optimization, and number-theory problem sets.",
+        "Applied rigorous edge-case analysis, time/space complexity budgeting, and fast debugging in C and Python.",
       ],
-      techStack: ["TypeScript", "Next.js", "Docker", "GitHub Actions", "Linux"],
-    },
-    {
-      id: "uta-cse",
-      role: "Undergraduate Teaching Assistant", // [EDIT_HERE]
-      company: "[EDIT_HERE] Department of Computer Science & Engineering",
-      employmentType: "Part-time, On-site",
-      period: "Jan 2025 — Dec 2025", // [EDIT_HERE]
-      duration: "12 months",
-      location: "Campus",
-      summary:
-        "Conducted lab sessions and code debugging hours for Data Structures, Algorithms, and Object-Oriented Programming.",
-      expandedDetails: [
-        "Guided 120+ students through pointer debugging, graph traversal invariants, and algorithmic complexity analysis.",
-        "Authored automated unit-test harnesses for programming assignments to catch edge-case failures early.",
-      ],
-      techStack: ["C++", "Java", "Python", "Algorithms"],
+      techStack: ["C", "Python", "Algorithms", "Data Structures"],
     },
   ],
 

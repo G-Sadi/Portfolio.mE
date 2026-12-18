@@ -13,7 +13,7 @@ function ExperienceCard({
   item: ExperienceItem;
   index: number;
 }) {
-  const [expanded, setExpanded] = useState(index === 0);
+  const [expanded, setExpanded] = useState(true);
 
   return (
     <motion.article
@@ -39,11 +39,11 @@ function ExperienceCard({
         </span>
       </div>
 
-      {/* Structured 3-column metadata grid matching avesh.tech */}
+      {/* Structured 3-column metadata grid */}
       <dl className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-border-subtle bg-surface-elevated/50 p-3 sm:grid-cols-3">
         <div>
           <dt className="font-mono text-[10px] tracking-wider text-muted uppercase">
-            Employment Type
+            Category
           </dt>
           <dd className="mt-0.5 text-xs font-medium text-foreground">
             {item.employmentType}
@@ -51,7 +51,7 @@ function ExperienceCard({
         </div>
         <div>
           <dt className="font-mono text-[10px] tracking-wider text-muted uppercase">
-            Employment Period
+            Date / Period
           </dt>
           <dd className="mt-0.5 font-mono text-xs text-foreground">
             {item.period}
@@ -59,7 +59,7 @@ function ExperienceCard({
         </div>
         <div>
           <dt className="font-mono text-[10px] tracking-wider text-muted uppercase">
-            Duration
+            Scope
           </dt>
           <dd className="mt-0.5 font-mono text-xs text-foreground">
             {item.duration}
