@@ -78,7 +78,7 @@ export function AchievementsEducation() {
                           <span>View Certificate</span>
                         </button>
                         <a
-                          href={item.certificateUrl}
+                          href={item.verifyUrl || item.certificateUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-accent-cyan underline-offset-4 transition-opacity hover:underline"

@@ -111,6 +111,7 @@ export interface AchievementItem {
   issuer?: string;
   credentialId?: string;
   certificateUrl?: string;
+  verifyUrl?: string;
 }
 
 export interface EducationItem {
@@ -486,6 +487,18 @@ export const portfolioData: PortfolioData = {
 
   achievements: [
     {
+      id: "sololearn-machine-learning",
+      title: "Machine Learning for Beginners — Sololearn",
+      detail:
+        "Completed Sololearn's Machine Learning for Beginners certification demonstrating theoretical and practical understanding of foundational ML concepts and workflows.",
+      date: "Dec 21, 2026",
+      badge: "Certified",
+      issuer: "Sololearn",
+      credentialId: "CC-ZCMYQSCB",
+      certificateUrl: `${basePath}/certificates/sololearn-machine-learning.jpg`,
+      verifyUrl: "https://www.sololearn.com/certificates/CC-ZCMYQSCB",
+    },
+    {
       id: "sololearn-prompt-engineering",
       title: "Prompt Engineering Certification — Sololearn",
       detail:
@@ -495,6 +508,7 @@ export const portfolioData: PortfolioData = {
       issuer: "Sololearn",
       credentialId: "CC-IGLMZVXR",
       certificateUrl: `${basePath}/certificates/sololearn-prompt-engineering.jpg`,
+      verifyUrl: "https://www.sololearn.com/certificates/CC-IGLMZVXR",
     },
     {
       id: "nasa-space-apps-2026",
