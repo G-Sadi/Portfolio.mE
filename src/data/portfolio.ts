@@ -183,7 +183,7 @@ export const portfolioData: PortfolioData = {
     githubUsername: "G-Sadi",
     socials: {
       github: "https://github.com/G-Sadi",
-      linkedin: "https://linkedin.com/in/EDIT_HERE_username", // [EDIT_HERE]
+      linkedin: "https://www.linkedin.com/in/mbm-s4di",
       x: "https://x.com/EDIT_HERE_username", // [EDIT_HERE]
     },
     craftedIn: "Mymensingh, Bangladesh",
