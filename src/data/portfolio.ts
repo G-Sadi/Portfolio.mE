@@ -331,7 +331,7 @@ export const portfolioData: PortfolioData = {
       techStack: ["JavaScript", "Three.js", "Node.js", "Express", "Gemini AI"],
       metrics: "3D Farm Twin · Live",
       year: "2026",
-      githubUrl: "https://github.com/G-Sadi/Field-Shift",
+      githubUrl: "https://github.com/G-Sadi/ASL-Spectra-Field-Shift",
       liveUrl: "https://g-sadi.github.io/ASL-Spectra-Field-Shift/",
       caseStudy: {
         role: "Systems & Frontend Architecture",
