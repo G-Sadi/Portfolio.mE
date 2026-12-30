@@ -184,18 +184,20 @@ export function Hero() {
                   <GithubIcon className="size-4" />
                 </a>
               </li>
-              <li>
-                <a
-                  href={site.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
-                >
-                  <LinkedinIcon className="size-4" />
-                </a>
-              </li>
+              {site.socials.linkedin && !site.socials.linkedin.includes("EDIT_HERE") && (
+                <li>
+                  <a
+                    href={site.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    title="LinkedIn"
+                    className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                  >
+                    <LinkedinIcon className="size-4" />
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

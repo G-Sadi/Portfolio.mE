@@ -186,7 +186,7 @@ export const portfolioData: PortfolioData = {
       linkedin: "https://linkedin.com/in/EDIT_HERE_username", // [EDIT_HERE]
       x: "https://x.com/EDIT_HERE_username", // [EDIT_HERE]
     },
-    craftedIn: "Dhaka, Bangladesh", // [EDIT_HERE]
+    craftedIn: "Mymensingh, Bangladesh",
   },
 
   topNavLinks: [
@@ -615,7 +615,9 @@ export function buildAgentProfileMarkdown(): string {
     ``,
     `- Email: ${site.email}`,
     `- GitHub: ${site.socials.github}`,
-    `- LinkedIn: ${site.socials.linkedin}`,
+    ...(site.socials.linkedin && !site.socials.linkedin.includes("EDIT_HERE")
+      ? [`- LinkedIn: ${site.socials.linkedin}`]
+      : []),
     ``,
     `## About`,
     ...about.paragraphs,

@@ -160,17 +160,26 @@ export function CommandPalette() {
           setOpen(false);
         },
       },
-      {
-        id: "action-linkedin",
-        group: "Actions",
-        label: "Open LinkedIn Profile",
-        hint: "External",
-        icon: "linkedin",
-        onSelect: () => {
-          window.open(portfolioData.site.socials.linkedin, "_blank", "noopener,noreferrer");
-          setOpen(false);
-        },
-      },
+      ...(portfolioData.site.socials.linkedin &&
+      !portfolioData.site.socials.linkedin.includes("EDIT_HERE")
+        ? [
+            {
+              id: "action-linkedin",
+              group: "Actions" as const,
+              label: "Open LinkedIn Profile",
+              hint: "External",
+              icon: "linkedin" as const,
+              onSelect: () => {
+                window.open(
+                  portfolioData.site.socials.linkedin,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+                setOpen(false);
+              },
+            },
+          ]
+        : []),
     ];
 
     return [...sectionItems, ...projectItems, ...actionItems];
