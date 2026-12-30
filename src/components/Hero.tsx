@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { AtSign, Bot, Check, FileText } from "lucide-react";
 import { buildAgentProfileMarkdown, portfolioData } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, YoutubeIcon } from "./BrandIcons";
 
 export function Hero() {
   const { hero, site } = portfolioData;
@@ -195,6 +195,20 @@ export function Hero() {
                     className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
                   >
                     <LinkedinIcon className="size-4" />
+                  </a>
+                </li>
+              )}
+              {site.socials.youtube && (
+                <li>
+                  <a
+                    href={site.socials.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    title="YouTube"
+                    className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                  >
+                    <YoutubeIcon className="size-4" />
                   </a>
                 </li>
               )}

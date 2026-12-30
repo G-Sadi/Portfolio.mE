@@ -16,14 +16,14 @@ import {
   X,
 } from "lucide-react";
 import { buildAgentProfileMarkdown, portfolioData } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, YoutubeIcon } from "./BrandIcons";
 
 interface CommandItem {
   id: string;
   group: "Sections" | "Case Studies" | "Actions";
   label: string;
   hint: string;
-  icon: "hash" | "project" | "copy" | "bot" | "theme" | "resume" | "github" | "linkedin";
+  icon: "hash" | "project" | "copy" | "bot" | "theme" | "resume" | "github" | "linkedin" | "youtube";
   onSelect: () => void;
 }
 
@@ -180,6 +180,25 @@ export function CommandPalette() {
             },
           ]
         : []),
+      ...(portfolioData.site.socials.youtube
+        ? [
+            {
+              id: "action-youtube",
+              group: "Actions" as const,
+              label: "Open YouTube Channel",
+              hint: "@team-spectra_2026",
+              icon: "youtube" as const,
+              onSelect: () => {
+                window.open(
+                  portfolioData.site.socials.youtube,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+                setOpen(false);
+              },
+            },
+          ]
+        : []),
     ];
 
     return [...sectionItems, ...projectItems, ...actionItems];
@@ -238,6 +257,8 @@ export function CommandPalette() {
         return <GithubIcon className="h-3.5 w-3.5 text-muted" />;
       case "linkedin":
         return <LinkedinIcon className="h-3.5 w-3.5 text-muted" />;
+      case "youtube":
+        return <YoutubeIcon className="h-3.5 w-3.5 text-muted" />;
     }
   };
 

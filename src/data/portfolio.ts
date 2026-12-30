@@ -24,6 +24,7 @@ export interface SiteConfig {
   socials: {
     github: string;
     linkedin: string;
+    youtube?: string;
     x?: string;
   };
   /** Location tag shown in footer */
@@ -184,6 +185,7 @@ export const portfolioData: PortfolioData = {
     socials: {
       github: "https://github.com/G-Sadi",
       linkedin: "https://www.linkedin.com/in/mbm-s4di",
+      youtube: "https://youtube.com/@team-spectra_2026",
       x: "https://x.com/EDIT_HERE_username", // [EDIT_HERE]
     },
     craftedIn: "Mymensingh, Bangladesh",
@@ -635,6 +637,7 @@ export function buildAgentProfileMarkdown(): string {
     ...(site.socials.linkedin && !site.socials.linkedin.includes("EDIT_HERE")
       ? [`- LinkedIn: ${site.socials.linkedin}`]
       : []),
+    ...(site.socials.youtube ? [`- YouTube: ${site.socials.youtube}`] : []),
     ``,
     `## About`,
     ...about.paragraphs,
