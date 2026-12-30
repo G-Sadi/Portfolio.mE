@@ -258,6 +258,22 @@ export const portfolioData: PortfolioData = {
       ],
       techStack: ["C", "Python", "Algorithms", "Data Structures"],
     },
+    {
+      id: "lfr-robotics-oct-2026",
+      role: "Line Following Robot (LFR) — Embedded Systems Builder",
+      company: "Hardware & Robotics Project",
+      employmentType: "Embedded Systems",
+      period: "Oct 2026",
+      duration: "Hardware Build",
+      location: "Mymensingh, Bangladesh",
+      summary:
+        "Designed, wired, and programmed an autonomous Line Following Robot (LFR) using C, IR sensor arrays, and motor-driver control loops for real-time track navigation.",
+      expandedDetails: [
+        "Calibrated multi-channel IR reflectance sensor thresholds for reliable high-contrast line detection across sharp turns and intersections.",
+        "Implemented responsive motor speed and steering control logic in C to minimize overshoot and maintain smooth path tracking.",
+      ],
+      techStack: ["C", "Embedded Systems", "IR Sensors", "Motor Control"],
+    },
   ],
 
   projects: [
@@ -392,14 +408,15 @@ export const portfolioData: PortfolioData = {
     {
       id: "night-watch",
       title: "Night Watch",
-      statusLabel: "API",
+      statusLabel: "Live Demo",
       category: "AI / Systems",
       impactSummary:
-        "Low-latency real-time banking fraud rule engine handling out-of-order event streams, integer-only ledger math, and isolated LLM rule ASTs.",
+        "Real-time banking Fraud Detection API handling out-of-order event streams, integer-only ledger math, and LLM-isolated fraud rule ASTs.",
       techStack: ["Python", "FastAPI", "Uvicorn", "Gemini AI", "Docker", "Pytest"],
-      metrics: "Fraud Rule Engine · API",
+      metrics: "Fraud Detection API · FastAPI",
       year: "2026",
       githubUrl: "https://github.com/G-Sadi/Spectra-Night-Watcher",
+      liveUrl: "/case-studies/night-watch#demo",
       caseStudy: {
         role: "Backend Systems & Rule Engine Design",
         scope: "POST /decide pipeline, out-of-order sequencer, SHA-256 idempotency, typed JSON AST compiler",

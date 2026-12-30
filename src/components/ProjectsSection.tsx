@@ -185,18 +185,28 @@ export function ProjectsSection() {
 
                   {/* Bottom 3-Button Action Bar */}
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-accent-cyan px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-950 transition-opacity hover:opacity-90"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRight className="size-3.5" />
-                      </a>
-                    )}
+                    {project.liveUrl &&
+                      (project.liveUrl.startsWith("/") ? (
+                        <Link
+                          href={project.liveUrl}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-accent-cyan px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-950 transition-opacity hover:opacity-90"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="size-3.5" />
+                        </Link>
+                      ) : (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-accent-cyan px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-950 transition-opacity hover:opacity-90"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      ))}
 
                     <Link
                       href={`/case-studies/${project.id}`}

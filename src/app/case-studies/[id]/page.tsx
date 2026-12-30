@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { NightWatchDemo } from "@/components/NightWatchDemo";
 import { SkillBrandIcon } from "@/components/SkillIcons";
 import { portfolioData } from "@/data/portfolio";
 
@@ -131,17 +132,26 @@ export default async function CaseStudyPage({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-accent-cyan px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-opacity hover:opacity-90"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="size-3.5" />
-                    </a>
-                  )}
+                  {project.liveUrl &&
+                    (project.liveUrl.startsWith("/") ? (
+                      <a
+                        href="#demo"
+                        className="inline-flex items-center gap-1 rounded-md bg-accent-cyan px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-opacity hover:opacity-90"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    ) : (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-md bg-accent-cyan px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-opacity hover:opacity-90"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    ))}
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -203,6 +213,20 @@ export default async function CaseStudyPage({
                 )}
               </dl>
             </section>
+
+            {/* Interactive Live API Demo for Night Watch */}
+            {project.id === "night-watch" && (
+              <section id="demo" className="mt-9 scroll-mt-20">
+                <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                  Live Fraud Detection API Demo
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Test the <code className="font-mono text-xs text-accent-cyan">POST /decide</code>{" "}
+                  fraud detection pipeline interactively across normal debits, velocity-spike holds, and strict integer boundary rejections.
+                </p>
+                <NightWatchDemo />
+              </section>
+            )}
 
             {/* The Short Version */}
             <section id="short-version" className="mt-9 scroll-mt-20">
